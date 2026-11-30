@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
-#include "grid.hpp"
+
+#include "simulation/core/grid.hpp"
 
 TEST_CASE("Grid intializer", "[Grid]"){
     Grid g{Vector{0, 0}, Vector{1, 1}};

@@ -8,5 +8,5 @@ class IDraw{
 public:
     virtual ~IDraw() = default;
     virtual void draw(const Registry&) = 0;
-    virtual std::vector<Event> get_events() = 0;
+    virtual const std::vector<Event> get_events() = 0;
 };

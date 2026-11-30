@@ -1,14 +1,24 @@
 #pragma once
 
+#include <SDL3/SDL.h>
 #include "../draw-sim-contract/idraw.hpp"
+#include "../simulation/registry.hpp"
+
 
 class SdlDrawManager{};
 
 class SdlDraw: public IDraw{
 private:
     SdlDrawManager& _manager;
+    SDL_Window* _window = nullptr;
+    SDL_Renderer* _renderer = nullptr;
 public:
-    SdlDraw(SdlDrawManager& manager): _manager(manager) {}
-    void draw(const Registry&) override {}
-    std::vector<Event> get_events() override { return {}; }
+    SdlDraw(SdlDrawManager&);
+    ~SdlDraw();
+
+    SdlDraw(const SdlDraw&) = delete;
+    SdlDraw& operator=(const SdlDraw&) = delete;
+    
+    void draw(const Registry&) override;
+    const std::vector<Event> get_events() override;
 };

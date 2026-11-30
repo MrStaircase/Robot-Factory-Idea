@@ -17,11 +17,17 @@ add_subdirectory(vendored/Catch2 EXCLUDE_FROM_ALL)
 
 # game source files
 
-file(GLOB SOURCES CONFIGURE_DEPENDS src/*.cpp)
-list(FILTER SOURCES EXCLUDE REGEX "[/\\]main\\.cpp$")
+set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mvc")
+set(TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+set(APP_ENTRY_POINT "${SRC_DIR}/new_main.cpp")
+
+file(GLOB_RECURSE GAME_CORE_SOURCES CONFIGURE_DEPENDS "${SRC_DIR}/*.cpp")
+list(REMOVE_ITEM GAME_CORE_SOURCES "${APP_ENTRY_POINT}")
+
+file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "${TEST_DIR}/*.cpp")
 
 add_library(game_core STATIC
-    ${SOURCES}
+    ${GAME_CORE_SOURCES}
 )
 
 target_link_libraries(game_core PUBLIC
@@ -31,7 +37,7 @@ target_link_libraries(game_core PUBLIC
 )
 
 target_include_directories(game_core PUBLIC
-    src
+    mvc
     vendored/imgui
     vendored/imgui/backends
 )
@@ -55,7 +61,7 @@ target_include_directories(imgui PUBLIC
 )
 
 add_executable(main WIN32 
-    src/main.cpp
+    ${APP_ENTRY_POINT}
 )
 
 target_link_libraries(main PRIVATE
@@ -63,14 +69,9 @@ target_link_libraries(main PRIVATE
     imgui
 )
 
-
 include(CTest)
 
 if(BUILD_TESTING)
-
-    file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS
-        tests/*.cpp
-    )
 
     add_executable(unit_tests
         ${TEST_SOURCES}
