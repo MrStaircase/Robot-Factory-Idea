@@ -1,4 +1,5 @@
 #include "application.hpp"
+#include "data/json_data.hpp"
 
 int main(){
     JsonManager json_manager;
