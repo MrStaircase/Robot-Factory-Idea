@@ -1,8 +1,7 @@
 #pragma once
 
 #include "../data-sim-contract/idata.hpp"
-
-class JsonManager{};
+#include "json_manager.hpp"
 
 class JsonData: public IData{
 private:

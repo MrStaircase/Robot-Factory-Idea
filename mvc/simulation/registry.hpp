@@ -59,8 +59,21 @@ public:
         registry.emplace_or_replace<Component>(entity, std::move(value));
     }
 
+    template<typename Component>
+    void emplace_or_replace(const entt::entity& entity, const Component& value){
+        registry.emplace_or_replace<Component>(entity, value);
+    }
+    template<typename Component>
+    void emplace_or_replace(const entt::entity& entity, Component&& value){
+        registry.emplace_or_replace<Component>(entity, std::move(value));
+    }
+
     template<typename... Components>
     bool has_all(const entt::entity& entity) const{
+        return registry.all_of<Components...>(entity);
+    }
+    template<typename... Components>
+    bool all_of(const entt::entity& entity) const{
         return registry.all_of<Components...>(entity);
     }
 
