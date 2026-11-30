@@ -1,5 +1,4 @@
 #include "sdl_draw.hpp"
-#include <iostream>
 
 SdlDraw::SdlDraw(SdlDrawManager& manager): _manager(manager) {
     if (!SDL_Init(SDL_INIT_VIDEO)){
@@ -13,7 +12,6 @@ SdlDraw::SdlDraw(SdlDrawManager& manager): _manager(manager) {
         SDL_Log("SDL_CreateWindowAndRenderer failed: %s", SDL_GetError());
         SDL_Quit();
     }
-    std::cout << "all good!" << std::endl;
 }
 
 SdlDraw::~SdlDraw(){
@@ -39,7 +37,9 @@ const std::vector<Event> SdlDraw::get_events(){
     SDL_Event event;
     
     while(SDL_PollEvent(&event)){
-        
+        if (event.type == SDL_EVENT_QUIT) {
+            events.emplace_back(EventType::QUIT);
+        }
         events.emplace_back();
     }
 

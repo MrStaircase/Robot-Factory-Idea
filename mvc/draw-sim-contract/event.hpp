@@ -1,3 +1,10 @@
 #pragma once
 
-class Event{};
+enum class EventType{
+    NONE,
+    QUIT
+};
+
+struct Event{
+    EventType type = EventType::NONE;
+};

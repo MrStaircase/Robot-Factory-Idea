@@ -7,6 +7,10 @@ void Application::run() {
     SimulationState state = _simulation.init();
     while (state == SimulationState::CONTINUE){
         for (const Event& event : _draw.get_events()){
+            if (event.type == EventType::QUIT){
+                _simulation.quit();
+                return;
+            }
             // FAILURE checkup in the loop are ommited for simplicity
             state = _simulation.event(event);
         }
