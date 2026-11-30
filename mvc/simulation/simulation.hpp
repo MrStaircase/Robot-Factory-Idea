@@ -1,11 +1,9 @@
 #pragma once
 
 #include "registry.hpp"
+#include "system.hpp"
 #include "../data-sim-contract/data-request.hpp"
 #include "../draw-sim-contract/event.hpp"
-
-
-class SystemManager{};
 
 enum class SimulationState{CONTINUE, QUIT, FAILURE};
 

@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../draw-sim-contract/idraw.hpp"
 
 class SdlDrawManager{};
