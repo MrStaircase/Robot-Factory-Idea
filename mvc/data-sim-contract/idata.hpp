@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../simulation/simulation.hpp"
+#include "../simulation/registry.hpp"
 #include "data-request.hpp"
 
 class IData{

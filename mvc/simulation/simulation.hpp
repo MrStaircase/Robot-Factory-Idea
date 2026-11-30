@@ -1,9 +1,9 @@
 #pragma once
 
+#include "registry.hpp"
 #include "../data-sim-contract/data-request.hpp"
 #include "../draw-sim-contract/event.hpp"
 
-class Registry{};
 
 class SystemManager{};
 

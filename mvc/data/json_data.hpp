@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../simulation/simulation.hpp"
+#include "../data-sim-contract/idata.hpp"
 
 class JsonManager{};
 
