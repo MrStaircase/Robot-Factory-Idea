@@ -1,5 +1,12 @@
 #pragma once
 
-class System{};
+#include "registry.hpp"
 
-class SystemManager{};
+class System{
+public:
+    virtual ~System() = default;
+    virtual void init(Registry&) = 0;
+    virtual void update(Registry&) = 0;
+    virtual void event(Registry&) = 0;
+    virtual void quit(Registry&) = 0;
+};
