@@ -2,8 +2,8 @@
 
 #include "registry.hpp"
 #include "system_manager.hpp"
-#include "../data-sim-contract/data-request.hpp"
-#include "../draw-sim-contract/event.hpp"
+#include "data-sim-contract/data-request.hpp"
+#include "draw-sim-contract/event.hpp"
 
 enum class SimulationState{CONTINUE, QUIT, FAILURE};
 

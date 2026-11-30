@@ -31,6 +31,10 @@ public:
     entt::entity create_new_entity(){
         return registry.create();
     }
+    
+    entt::entity create(){
+        return registry.create();
+    }
 
     template<typename Component>
     Component& get(const entt::entity& entity){

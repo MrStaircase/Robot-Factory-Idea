@@ -17,11 +17,11 @@ void Application::run() {
         state = _simulation.iterate();
 
         if (_simulation.data_request == DataRequest::LOAD){
-            _data.load(_simulation.registry);
+            _data.load(_simulation.registry, "temp_save.json");
         }
 
         if (_simulation.data_request == DataRequest::SAVE){
-            _data.save(_simulation.registry);
+            _data.save(_simulation.registry, "temp_save.json");
         }
 
         _draw.draw(_simulation.registry);

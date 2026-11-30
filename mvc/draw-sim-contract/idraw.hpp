@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "../simulation/registry.hpp"
+#include "simulation/registry.hpp"
 #include "event.hpp"
 
 class IDraw{
