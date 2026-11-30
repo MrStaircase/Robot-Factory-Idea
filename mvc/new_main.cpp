@@ -1,5 +1,6 @@
 #include "application.hpp"
 #include "data/json_data.hpp"
+#include "draw/sdl_draw.hpp"
 
 int main(){
     JsonManager json_manager;

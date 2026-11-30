@@ -1,8 +1,7 @@
 #pragma once
 
 #include "../simulation/simulation.hpp"
-
-enum class DataRequest{NONE, LOAD, SAVE};
+#include "data-request.hpp"
 
 class IData{
     public:

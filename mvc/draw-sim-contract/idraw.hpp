@@ -1,7 +1,7 @@
 #include <vector>
 #include "../simulation/simulation.hpp"
+#include "event.hpp"
 
-class Event{};
 class IDraw{
 public:
     virtual ~IDraw() = default;

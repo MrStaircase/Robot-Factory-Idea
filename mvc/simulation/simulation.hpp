@@ -1,18 +1,9 @@
 #pragma once
 
-#include <vector>
-#include "../data-sim-contract/idata.hpp"
-
+#include "../data-sim-contract/data-request.hpp"
+#include "../draw-sim-contract/event.hpp"
 
 class Registry{};
-
-class Event{};
-class IDraw{
-public:
-    virtual ~IDraw() = default;
-    virtual void draw(const Registry&) = 0;
-    virtual std::vector<Event> get_events() = 0;
-};
 
 class SystemManager{};
 
