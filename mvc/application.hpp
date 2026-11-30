@@ -1,3 +1,5 @@
+#pragma once
+
 #include "simulation/simulation.hpp"
 
 class JsonManager{};

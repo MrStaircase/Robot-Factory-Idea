@@ -1,15 +1,10 @@
+#pragma once
+
 #include <vector>
+#include "../data-sim-contract/idata.hpp"
+
 
 class Registry{};
-
-enum class DataRequest{NONE, LOAD, SAVE};
-
-class IData{
-    public:
-    virtual ~IData() = default;
-    virtual bool load(Registry&) = 0;
-    virtual void save(const Registry&) = 0;
-};
 
 class Event{};
 class IDraw{
