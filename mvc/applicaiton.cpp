@@ -2,6 +2,7 @@
 
 Application::Application(IData& data, IDraw& draw, Simulation& simulation):
     _data(data), _draw(draw), _simulation(simulation) {}
+
 void Application::run() {
     SimulationState state = _simulation.init();
     while (state == SimulationState::CONTINUE){

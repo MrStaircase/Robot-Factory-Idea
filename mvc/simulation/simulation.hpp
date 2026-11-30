@@ -2,6 +2,8 @@
 
 class Registry{};
 
+enum class DataRequest{NONE, LOAD, SAVE};
+
 class IData{
     public:
     virtual ~IData() = default;
@@ -21,8 +23,6 @@ class SystemManager{};
 
 enum class SimulationState{CONTINUE, QUIT, FAILURE};
 
-enum class DataRequest{NONE, LOAD, SAVE};
-
 class Simulation{
 private:
     SystemManager& _system_manager;
@@ -31,11 +31,11 @@ public:
     Registry registry;
     DataRequest data_request = DataRequest::NONE;
 
-    Simulation(SystemManager& system_manager):
-        _system_manager(system_manager) {}
+    Simulation(SystemManager&);
     
-    SimulationState init() { return SimulationState::CONTINUE; }
-    SimulationState event(const Event&) { return SimulationState::CONTINUE; }
-    SimulationState iterate() { return SimulationState::CONTINUE; }
-    void quit() {}
+    SimulationState init();
+    SimulationState event(const Event&);
+    SimulationState iterate();
+
+    void quit();
 };
