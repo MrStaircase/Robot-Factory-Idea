@@ -69,6 +69,19 @@ target_link_libraries(main PRIVATE
     imgui
 )
 
+add_executable(edit WIN32
+    ${APP_ENTRY_POINT}
+)
+
+target_compile_definitions(edit PRIVATE
+    Editable=1
+)
+
+target_link_libraries(edit PRIVATE
+    game_core
+    imgui
+)
+
 include(CTest)
 
 if(BUILD_TESTING)

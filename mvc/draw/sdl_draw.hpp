@@ -22,6 +22,10 @@ public:
     SDL_Window* window();
     SDL_Renderer* renderer();
     
+    void render_scene(const Registry&);
+    void present();
+
     void draw(const Registry&) override;
     const std::vector<Event> get_events() override;
+    const std::vector<SDL_Event> get_raw_events();
 };

@@ -29,11 +29,14 @@ ImguiDraw::~ImguiDraw(){
 
 
 void ImguiDraw::draw(const Registry& registry){
+    _sdl_draw.render_scene(registry);
+
     ImGui_ImplSDLRenderer3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
     ImGui::Begin("Editor");
 
+    ImGui::Button("nothing");
     //TODO: implement editor here
     
     ImGui::End();
@@ -44,10 +47,30 @@ void ImguiDraw::draw(const Registry& registry){
         ImGui::GetDrawData(),
         _sdl_draw.renderer()
     );
-    
-    _sdl_draw.draw(registry);
+
+    _sdl_draw.present();
 }
 
 const std::vector<Event> ImguiDraw::get_events(){
-    return _sdl_draw.get_events();
+    const std::vector<SDL_Event> raw_events = _sdl_draw.get_raw_events();
+
+    std::vector<Event> events;
+
+    for(SDL_Event event: raw_events){
+        if(event.type == SDL_EVENT_QUIT){
+            events.emplace_back(EventType::QUIT);
+        }
+        else{
+            events.emplace_back();
+        }
+
+        ImGui_ImplSDL3_ProcessEvent(&event);
+
+        ImGuiIO& io = ImGui::GetIO();
+
+        if (io.WantCaptureMouse)
+            continue;
+    }
+
+    return events;
 }

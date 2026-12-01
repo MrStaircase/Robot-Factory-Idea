@@ -40,6 +40,20 @@ run_game() {
     fi
 }
 
+edit_game() {
+    build
+
+    echo "Starting game..."
+
+    if [[ -f "$BUILD_DIR/main.exe" ]]; then
+        "$BUILD_DIR/edit.exe"
+    elif [[ -f "$BUILD_DIR/Debug/main.exe" ]]; then
+        "$BUILD_DIR/Debug/edit.exe"
+    else
+        "$BUILD_DIR/edit"
+    fi
+}
+
 run_tests() {
     build
     echo "Running tests..."
@@ -94,6 +108,9 @@ case "${1:---menu}" in
         ;;
     -r|--run)
         run_game
+        ;;
+    -e|--edit)
+        edit_game
         ;;
     -t|--test) 
         shift;
