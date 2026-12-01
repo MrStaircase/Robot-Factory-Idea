@@ -7,17 +7,20 @@
 ImguiDraw::ImguiDraw(SdlDraw& sdl_draw): _sdl_draw(sdl_draw){
     ImGui::CreateContext();
 
-    ImGui::StyleColorsDark();
-
+    ImGui::StyleColorsDark();    
+    
     if (!ImGui_ImplSDL3_InitForSDLRenderer(_sdl_draw.window(), _sdl_draw.renderer()))
-        return;
-        // return false;
-
+    return;
+    // return false;
+    
     if (!ImGui_ImplSDLRenderer3_Init(_sdl_draw.renderer()))
-        return;
-        // return false;
-
+    return;
+    // return false;
+    
     // return true;
+    
+    ImGuiIO& io = ImGui::GetIO();
+    io.IniFilename = nullptr; // Disables both loading from and saving to imgui.ini
 }
 
 ImguiDraw::~ImguiDraw(){

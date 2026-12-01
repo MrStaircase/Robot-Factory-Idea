@@ -2,7 +2,7 @@
 
 #include <functional>
 #include "nlohmann/json.hpp"
-#include "simulation/registry.hpp"
+#include "registry.hpp"
 
 namespace{
     template<typename T>

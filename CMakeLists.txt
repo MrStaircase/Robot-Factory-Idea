@@ -17,31 +17,24 @@ add_subdirectory(vendored/Catch2 EXCLUDE_FROM_ALL)
 
 # game source files
 
-set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mvc")
+set(MODEL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/model")
+set(VIEW_DIR "${CMAKE_CURRENT_SOURCE_DIR}/view")
+set(DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")
+set(APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/app")
+set(EDITOR_DIR "${CMAKE_CURRENT_SOURCE_DIR}/editor")
 set(TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests")
-set(APP_ENTRY_POINT "${SRC_DIR}/new_main.cpp")
+set(APP_ENTRY_POINT "${APP_DIR}/main.cpp")
 
-file(GLOB_RECURSE GAME_CORE_SOURCES CONFIGURE_DEPENDS "${SRC_DIR}/*.cpp")
-list(REMOVE_ITEM GAME_CORE_SOURCES "${APP_ENTRY_POINT}")
-
+file(GLOB_RECURSE MODEL_SOURCES CONFIGURE_DEPENDS "${MODEL_DIR}/*.cpp")
+file(GLOB_RECURSE VIEW_SOURCES CONFIGURE_DEPENDS "${VIEW_DIR}/*.cpp")
+file(GLOB_RECURSE DATA_SOURCES CONFIGURE_DEPENDS "${DATA_DIR}/*.cpp")
+file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS "${APP_DIR}/*.cpp")
+list(REMOVE_ITEM APP_SOURCES "${APP_ENTRY_POINT}")
+file(GLOB_RECURSE EDITOR_SOURCES CONFIGURE_DEPENDS "${EDITOR_DIR}/*.cpp")
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "${TEST_DIR}/*.cpp")
 
-add_library(game_core STATIC
-    ${GAME_CORE_SOURCES}
-)
 
-target_link_libraries(game_core PUBLIC
-    SDL3::SDL3
-    EnTT::EnTT
-    nlohmann_json::nlohmann_json
-)
-
-target_include_directories(game_core PUBLIC
-    mvc
-    vendored/imgui
-    vendored/imgui/backends
-)
-
+# --------Dear ImGui definition-------------
 add_library(imgui STATIC
     vendored/imgui/imgui.cpp
     vendored/imgui/imgui_draw.cpp
@@ -50,38 +43,46 @@ add_library(imgui STATIC
     vendored/imgui/backends/imgui_impl_sdl3.cpp
     vendored/imgui/backends/imgui_impl_sdlrenderer3.cpp
 )
+target_include_directories(imgui PUBLIC vendored/imgui vendored/imgui/backends)
+target_link_libraries(imgui PRIVATE SDL3::SDL3)
+# dear imgui is using SDL3
+# --------Dear ImGui defintion end-----------
 
-target_link_libraries(imgui PRIVATE 
-    SDL3::SDL3
-)
+# model (logic)
+add_library(game_model STATIC ${MODEL_SOURCES})
+target_include_directories(game_model PUBLIC ${MODEL_DIR})
+target_link_libraries(game_model PUBLIC EnTT::EnTT)
 
-target_include_directories(imgui PUBLIC
-    vendored/imgui
-    vendored/imgui/backends
-)
+# data
+add_library(game_data STATIC ${DATA_SOURCES})
+target_include_directories(game_data PUBLIC ${DATA_DIR})
+target_link_libraries(game_data PUBLIC game_model nlohmann_json::nlohmann_json)
 
-add_executable(main WIN32 
-    ${APP_ENTRY_POINT}
-)
+# view (draw, presentation)
+add_library(game_view STATIC ${VIEW_SOURCES})
+target_include_directories(game_view PUBLIC ${VIEW_DIR})
+target_link_libraries(game_view PUBLIC game_model SDL3::SDL3)
 
-target_link_libraries(main PRIVATE
-    game_core
-    imgui
-)
+# app (main loop)
+add_library(game_app STATIC ${APP_SOURCES})
+target_include_directories(game_app PUBLIC ${APP_DIR})
+target_link_libraries(game_app PUBLIC game_model game_data game_view)
 
-add_executable(edit WIN32
-    ${APP_ENTRY_POINT}
-)
+# editor
+add_library(game_editor STATIC ${EDITOR_SOURCES})
+target_compile_definitions(game_editor PUBLIC Editable=1)
+target_include_directories(game_editor PUBLIC ${EDITOR_DIR})
+target_link_libraries(game_editor PUBLIC game_app imgui)
 
-target_compile_definitions(edit PRIVATE
-    Editable=1
-)
+# executables
+add_executable(main WIN32 ${APP_ENTRY_POINT})
+target_link_libraries(main PRIVATE game_app)
 
-target_link_libraries(edit PRIVATE
-    game_core
-    imgui
-)
+add_executable(edit WIN32 ${APP_ENTRY_POINT})
+target_compile_definitions(edit PRIVATE EDIT_MODE=1)
+target_link_libraries(edit PRIVATE game_editor)
 
+# tests
 include(CTest)
 
 if(BUILD_TESTING)
@@ -91,7 +92,8 @@ if(BUILD_TESTING)
     )
 
     target_link_libraries(unit_tests PRIVATE
-        game_core
+        game_model
+        game_data
         Catch2::Catch2WithMain
     )
 

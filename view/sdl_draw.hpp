@@ -1,8 +1,8 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include "draw-sim-contract/idraw.hpp"
-#include "simulation/registry.hpp"
+#include "draw-contract/idraw.hpp"
+#include "registry.hpp"
 
 
 class SdlDrawManager{};

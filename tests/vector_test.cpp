@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
 
-#include "simulation/core/vector.hpp"
+#include "core/vector.hpp"
 
 TEST_CASE("Vector construction", "[Vector]"){
     Vector<int, int> a;

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "data-sim-contract/idata.hpp"
-#include "simulation/registry.hpp"
+#include "data-contract/idata.hpp"
+#include "registry.hpp"
 #include "json_manager.hpp"
 
 class JsonData: public IData{

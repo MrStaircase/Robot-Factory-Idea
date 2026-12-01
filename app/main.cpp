@@ -1,8 +1,10 @@
 #include "application.hpp"
-#include "data/json_data.hpp"
-#include "draw/sdl_draw.hpp"
-#include "editor/editor.hpp"
-#include <iostream>
+#include "json_data.hpp"
+#include "sdl_draw.hpp"
+
+#if EDIT_MODE
+    #include "editor.hpp"
+#endif
 
 int main(){
     JsonManager json_manager;
@@ -14,7 +16,7 @@ int main(){
 
     Simulation simulation{system_manager};
 
-#if Editable
+#if EDIT_MODE
     ImguiDraw imgui_draw{sdl_draw};
     Application application{json_data, imgui_draw, simulation};
 #else

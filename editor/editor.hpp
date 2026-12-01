@@ -1,9 +1,9 @@
 #pragma once
 
-#include "draw-sim-contract/idraw.hpp"
-#include "draw/sdl_draw.hpp"
-#include "simulation/registry.hpp"
-#include "draw-sim-contract/event.hpp"
+#include "draw-contract/idraw.hpp"
+#include "draw-contract/event.hpp"
+#include "sdl_draw.hpp"
+#include "registry.hpp"
 
 class ImguiDraw: public IDraw{
 private:

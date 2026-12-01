@@ -1,6 +1,6 @@
 #pragma once
 
-#include "simulation/registry.hpp"
+#include "registry.hpp"
 
 class IData{
     public:

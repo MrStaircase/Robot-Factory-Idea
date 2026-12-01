@@ -1,6 +1,5 @@
 #include "simulation.hpp"
 
-
 Simulation::Simulation(SystemManager& system_manager):
     _system_manager(system_manager) {}
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "simulation/simulation.hpp"
-#include "data-sim-contract/idata.hpp"
-#include "draw-sim-contract/idraw.hpp"
+#include "simulation.hpp"
+#include "data-contract/idata.hpp"
+#include "draw-contract/idraw.hpp"
 #include "timer.hpp"
 
 class Application{
