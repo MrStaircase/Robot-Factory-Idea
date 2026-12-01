@@ -11,10 +11,11 @@ private:
 public:
     static constexpr unsigned long unsigned_long_max = 0UL - 1UL;
 
-    static unsigned long get_current(){
-        std::time_t* time;
-        std::time(time);
-        return *time;
+    static unsigned long get_current() {
+        std::timespec ts{};
+        std::timespec_get(&ts, TIME_UTC);
+        return static_cast<unsigned long>(ts.tv_sec) * 1000UL
+             + static_cast<unsigned long>(ts.tv_nsec) / 1000000UL;
     }
 
     void initialize(unsigned long current_time){

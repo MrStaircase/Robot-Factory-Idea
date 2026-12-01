@@ -41,7 +41,10 @@ void Application::run() {
     SimulationState state = _simulation.init();
     while (state == SimulationState::CONTINUE){
         while(_tick_rate.check_trigger(Timer::get_current(), FRAME_TIME)){
-            iterate();
+            state = iterate();
+            if (state != SimulationState::CONTINUE) {
+                break;
+            }
         }
     }
     _simulation.quit();
