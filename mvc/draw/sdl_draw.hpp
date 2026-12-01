@@ -18,6 +18,9 @@ public:
 
     SdlDraw(const SdlDraw&) = delete;
     SdlDraw& operator=(const SdlDraw&) = delete;
+
+    SDL_Window* window();
+    SDL_Renderer* renderer();
     
     void draw(const Registry&) override;
     const std::vector<Event> get_events() override;

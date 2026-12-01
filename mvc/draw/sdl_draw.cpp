@@ -20,6 +20,14 @@ SdlDraw::~SdlDraw(){
     SDL_Quit();
 }
 
+SDL_Window* SdlDraw::window(){
+    return _window;
+}
+
+SDL_Renderer* SdlDraw::renderer(){
+    return _renderer;
+}
+
 void SdlDraw::draw(const Registry&){
     SDL_SetRenderDrawColor(_renderer, 30, 35, 45, 255);
     SDL_RenderClear(_renderer);
