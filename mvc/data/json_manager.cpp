@@ -1,5 +1,9 @@
 #include "json_manager.hpp"
 
+// #include "simulation/core/vector.hpp"
+
+// NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Vector2F, x, y);
+
 JsonManager::JsonManager(){
     // register_component<Vector2F>("Vector2F");
 }

@@ -4,6 +4,19 @@
 #include "nlohmann/json.hpp"
 #include "simulation/registry.hpp"
 
+namespace{
+    template<typename T>
+    concept JsonConvertible = requires(
+        const T& const_component,
+        T& mutable_component,
+        nlohmann::json& mutable_json,
+        const nlohmann::json& const_json
+    ) {
+        { to_json(mutable_json, const_component) } -> std::same_as<void>;
+        { from_json(const_json, mutable_component) } -> std::same_as<void>;
+    };
+}
+
 class JsonManager {
 private:
     using Serializer = void(*)(
@@ -69,7 +82,7 @@ public:
 
     JsonManager();
 
-    template <typename T>
+    template <JsonConvertible T>
     bool register_component(const std::string& json_key) {
         ComponentFactory factory;
 
