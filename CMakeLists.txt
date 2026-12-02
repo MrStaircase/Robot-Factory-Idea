@@ -70,7 +70,6 @@ target_link_libraries(game_app PUBLIC game_model game_data game_view)
 
 # editor
 add_library(game_editor STATIC ${EDITOR_SOURCES})
-target_compile_definitions(game_editor PUBLIC Editable=1)
 target_include_directories(game_editor PUBLIC ${EDITOR_DIR})
 target_link_libraries(game_editor PUBLIC game_app imgui)
 
