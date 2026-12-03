@@ -1,7 +1,7 @@
 #pragma once
 
 #include "registry.hpp"
-#include "system_manager.hpp"
+#include "system/system_manager.hpp"
 #include "data-contract/data-request.hpp"
 #include "draw-contract/event.hpp"
 

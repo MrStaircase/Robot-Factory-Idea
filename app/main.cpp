@@ -1,4 +1,5 @@
 #include "application.hpp"
+#include "system/system_manager.hpp"
 #include "json_data.hpp"
 #include "sdl_draw.hpp"
 
