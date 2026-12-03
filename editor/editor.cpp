@@ -4,6 +4,8 @@
 #include "imgui_impl_sdl3.h"
 #include "imgui_impl_sdlrenderer3.h"
 
+#include "system/pathfinder_system.hpp"
+
 ImguiDraw::ImguiDraw(SdlDraw& sdl_draw): _sdl_draw(sdl_draw){
     ImGui::CreateContext();
 
@@ -30,8 +32,10 @@ ImguiDraw::~ImguiDraw(){
     ImGui::DestroyContext();
 }
 
+int x = 0;
+int y = 0;
 
-void ImguiDraw::draw(const entt::registry& registry){
+void ImguiDraw::draw(entt::registry& registry){
     _sdl_draw.render_scene(registry);
 
     ImGui_ImplSDLRenderer3_NewFrame();
@@ -39,8 +43,16 @@ void ImguiDraw::draw(const entt::registry& registry){
     ImGui::NewFrame();
     ImGui::Begin("Editor");
 
-    ImGui::Button("nothing");
-    //TODO: implement editor here
+    for (entt::entity e : registry.view<Transform>()){
+        Transform& t = registry.get<Transform>(e);
+        
+        ImGui::SliderInt("x", &x, 0, 7);
+        ImGui::SliderInt("y", &y, 0, 5);
+        
+        if (ImGui::Button("find path")){
+            registry.emplace_or_replace<FindPath>(e, Vector2I{x, y});
+        }
+    }
     
     ImGui::End();
 

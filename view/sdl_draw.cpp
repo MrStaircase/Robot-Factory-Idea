@@ -39,7 +39,7 @@ void SdlDraw::present(){
     SDL_RenderPresent(_renderer);
 }
 
-void SdlDraw::draw(const entt::registry& registry){
+void SdlDraw::draw(entt::registry& registry){
     render_scene(registry);
     present();
 }

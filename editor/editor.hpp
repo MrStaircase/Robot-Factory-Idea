@@ -18,6 +18,6 @@ public:
     ImguiDraw(const ImguiDraw&) = delete;
     ImguiDraw& operator=(const ImguiDraw&) = delete;
     
-    void draw(const entt::registry&) override;
+    void draw(entt::registry&) override;
     const std::vector<Event> get_events() override;
 };

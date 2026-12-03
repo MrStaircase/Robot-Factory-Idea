@@ -23,7 +23,7 @@ public:
     void render_scene(const entt::registry&);
     void present();
 
-    void draw(const entt::registry&) override;
+    void draw(entt::registry&) override;
     const std::vector<Event> get_events() override;
     const std::vector<SDL_Event> get_raw_events();
 };
