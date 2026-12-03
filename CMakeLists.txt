@@ -16,7 +16,6 @@ add_subdirectory(vendored/entt EXCLUDE_FROM_ALL)
 add_subdirectory(vendored/Catch2 EXCLUDE_FROM_ALL)
 
 # game source files
-
 set(MODEL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/model")
 set(VIEW_DIR "${CMAKE_CURRENT_SOURCE_DIR}/view")
 set(DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")

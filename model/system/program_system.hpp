@@ -12,7 +12,7 @@ public:
 
     void init(Registry& registry) override { }
 
-    void update(Registry& registry) override {
+    void iterate(Registry& registry) override {
         auto view = registry.view<Program>();
 
         for (entt::entity entity : view){
