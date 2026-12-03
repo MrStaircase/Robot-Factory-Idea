@@ -2,11 +2,12 @@
 
 #include "system.hpp"
 #include <vector>
+#include <memory>
 
 class SystemManager{
-    std::vector<System> _systems;
+    std::vector<std::unique_ptr<System>> _systems;
 public:
-    std::vector<System>& systems();
-    const std::vector<System>& systems() const;
-    void register_systems();
+    SystemManager();
+    std::vector<std::unique_ptr<System>>& systems();
+    const std::vector<std::unique_ptr<System>>& systems() const;
 };

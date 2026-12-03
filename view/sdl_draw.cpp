@@ -32,10 +32,7 @@ void SdlDraw::render_scene(const entt::registry& registry){
     SDL_SetRenderDrawColor(_renderer, 30, 35, 45, 255);
     SDL_RenderClear(_renderer);
     
-    // Draw a red rectangle
-    SDL_FRect rect = { 300.0f, 200.0f, 200.0f, 150.0f };
-    SDL_SetRenderDrawColor(_renderer, 220, 60, 60, 255);
-    SDL_RenderFillRect(_renderer, &rect);
+    _manager.render(_renderer, _window, registry);
 }
 
 void SdlDraw::present(){

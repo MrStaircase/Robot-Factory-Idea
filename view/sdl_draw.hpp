@@ -3,9 +3,7 @@
 #include <SDL3/SDL.h>
 #include "draw-contract/idraw.hpp"
 #include <entt/entt.hpp>
-
-
-class SdlDrawManager{};
+#include "sdl_draw_manager.hpp"
 
 class SdlDraw: public IDraw{
 private:
