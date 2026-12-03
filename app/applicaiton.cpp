@@ -1,5 +1,5 @@
 #include "application.hpp"
-#include <chrono>
+#include "example_registry.hpp"
 
 namespace{
     constexpr int MILLISECOND_IN_SECOND = 1000;
@@ -39,6 +39,7 @@ SimulationState Application::iterate(){
 
 void Application::run() {
     SimulationState state = _simulation.init();
+    fill_example_registry(_simulation.registry);
     while (state == SimulationState::CONTINUE){
         while(_tick_rate.check_trigger(Timer::get_current(), FRAME_TIME)){
             state = iterate();

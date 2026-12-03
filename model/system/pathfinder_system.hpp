@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registry.hpp"
+#include <entt/entt.hpp>
 #include "core/grid.hpp"
 #include "core/path_find.hpp"
 #include "system/system.hpp"
@@ -26,8 +26,8 @@ private:
 public:
     std::vector<Vector2I> find_path(const Transform&, FindPath&);
 
-    void init(Registry&) override ;
-    void iterate(Registry&) override ;
-    void event(Registry&, const Event&) override ;
-    void quit(Registry&) override ;
+    void init(entt::registry&) override ;
+    void iterate(entt::registry&) override ;
+    void event(entt::registry&, const Event&) override ;
+    void quit(entt::registry&) override ;
 };

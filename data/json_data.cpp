@@ -3,11 +3,11 @@
 
 JsonData::JsonData(JsonManager& manager): _manager(manager) {}
 
-void JsonData::save(const Registry& registry, const std::string& filename) {
+void JsonData::save(const entt::registry& registry, const std::string& filename) {
     nlohmann::json data;
     data["entities"] = nlohmann::json::array();
 
-    for (entt::entity entity: registry.get_registry().view<entt::entity>()){
+    for (entt::entity entity: registry.view<entt::entity>()){
         nlohmann::json json;
 
         _manager.serialize_entity(registry, entity, json);
@@ -20,7 +20,7 @@ void JsonData::save(const Registry& registry, const std::string& filename) {
     file << std::setw(4) << data << std::endl;
 }
 
-bool JsonData::load(Registry& registry , const std::string& filename) {
+bool JsonData::load(entt::registry& registry , const std::string& filename) {
     std::ifstream file(filename);
 
     if (!file){

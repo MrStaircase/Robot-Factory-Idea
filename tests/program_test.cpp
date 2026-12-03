@@ -15,15 +15,15 @@ struct TestState{
     std::unordered_map<std::string, CommandResult> results;  // what check() reports per label
 };
 
-void log_start(const std::string& label, Registry& registry, entt::entity entity){
+void log_start(const std::string& label, entt::registry& registry, entt::entity entity){
     registry.get<TestState>(entity).log.push_back(label + ":start");
 }
 
-void log_clean(const std::string& label, Registry& registry, entt::entity entity){
+void log_clean(const std::string& label, entt::registry& registry, entt::entity entity){
     registry.get<TestState>(entity).log.push_back(label + ":clean");
 }
 
-CommandResult report(const std::string& label, const Registry& registry, entt::entity entity){
+CommandResult report(const std::string& label, const entt::registry& registry, entt::entity entity){
     return registry.get<TestState>(entity).results.at(label);
 }
 
@@ -37,10 +37,10 @@ Command make_command(const std::string& label){
 
 // Creates an entity with a Program made of the given labels.
 // Every command reports INPROGRESS until a test changes it.
-entt::entity make_entity(Registry& registry, const std::vector<std::string>& labels){
-    const entt::entity entity = registry.create_new_entity();
-    registry.set<TestState>(entity, {});
-    registry.set<Program>(entity, {});
+entt::entity make_entity(entt::registry& registry, const std::vector<std::string>& labels){
+    const entt::entity entity = registry.create();
+    registry.emplace_or_replace<TestState>(entity);
+    registry.emplace_or_replace<Program>(entity);
 
     Program& program = registry.get<Program>(entity);
     TestState& state = registry.get<TestState>(entity);
@@ -52,11 +52,11 @@ entt::entity make_entity(Registry& registry, const std::vector<std::string>& lab
     return entity;
 }
 
-TestState& state_of(Registry& registry, entt::entity entity){
+TestState& state_of(entt::registry& registry, entt::entity entity){
     return registry.get<TestState>(entity);
 }
 
-Program& program_of(Registry& registry, entt::entity entity){
+Program& program_of(entt::registry& registry, entt::entity entity){
     return registry.get<Program>(entity);
 }
 
@@ -86,7 +86,7 @@ TEST_CASE("Program advances and wraps around", "[program]"){
 }
 
 TEST_CASE("ProgramSystem starts only the first command on the first tick", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
     const entt::entity entity = make_entity(registry, {"A", "B", "C"});
@@ -100,7 +100,7 @@ TEST_CASE("ProgramSystem starts only the first command on the first tick", "[pro
 }
 
 TEST_CASE("ProgramSystem leaves a running command alone", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
     const entt::entity entity = make_entity(registry, {"A", "B"});
@@ -115,7 +115,7 @@ TEST_CASE("ProgramSystem leaves a running command alone", "[program][system]"){
 }
 
 TEST_CASE("ProgramSystem moves on when a command is done", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
     const entt::entity entity = make_entity(registry, {"A", "B", "C"});
@@ -130,7 +130,7 @@ TEST_CASE("ProgramSystem moves on when a command is done", "[program][system]"){
 }
 
 TEST_CASE("ProgramSystem runs instant commands within a single tick", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
     const entt::entity entity = make_entity(registry, {"A", "B", "C"});
@@ -145,7 +145,7 @@ TEST_CASE("ProgramSystem runs instant commands within a single tick", "[program]
 }
 
 TEST_CASE("ProgramSystem wraps around to the first command", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
     const entt::entity entity = make_entity(registry, {"A", "B"});
@@ -164,7 +164,7 @@ TEST_CASE("ProgramSystem wraps around to the first command", "[program][system]"
 }
 
 TEST_CASE("ProgramSystem does not advance past a failed command", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
     const entt::entity entity = make_entity(registry, {"A", "B"});
@@ -183,7 +183,7 @@ TEST_CASE("ProgramSystem does not advance past a failed command", "[program][sys
 TEST_CASE("ProgramSystem caps the commands handled per tick", "[program][system]"){
     const std::size_t limit = ProgramSystem::MAX_COMMANDS_PER_TICK;
 
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
 
@@ -217,7 +217,7 @@ TEST_CASE("ProgramSystem caps the commands handled per tick", "[program][system]
 }
 
 TEST_CASE("ProgramSystem keeps entities independent", "[program][system]"){
-    Registry registry;
+    entt::registry registry;
     ProgramSystem system;
     system.init(registry);
 

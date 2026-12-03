@@ -31,7 +31,7 @@ ImguiDraw::~ImguiDraw(){
 }
 
 
-void ImguiDraw::draw(const Registry& registry){
+void ImguiDraw::draw(const entt::registry& registry){
     _sdl_draw.render_scene(registry);
 
     ImGui_ImplSDLRenderer3_NewFrame();

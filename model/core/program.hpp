@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registry.hpp"
+#include <entt/entt.hpp>
 #include <vector>
 #include <functional>
 
@@ -11,9 +11,9 @@ enum class CommandResult{
 };
 
 struct Command{
-    std::function<void(Registry&, entt::entity)> start;
-    std::function<CommandResult(const Registry&, entt::entity)> check;
-    std::function<void(Registry&, entt::entity)> clean;
+    std::function<void(entt::registry&, entt::entity)> start;
+    std::function<CommandResult(const entt::registry&, entt::entity)> check;
+    std::function<void(entt::registry&, entt::entity)> clean;
 };
 
 class Program{

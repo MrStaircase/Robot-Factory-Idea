@@ -14,10 +14,10 @@ namespace {
         return Grid2{g};
     }
 
-    entt::entity make_path_request(Registry& registry, const Vector2I& start, const Vector2I& goal){
-        const entt::entity entity = registry.create_new_entity();
-        registry.set<Transform>(entity, Transform{start});
-        registry.set<FindPath>(entity, FindPath{goal});
+    entt::entity make_path_request(entt::registry& registry, const Vector2I& start, const Vector2I& goal){
+        const entt::entity entity = registry.create();
+        registry.emplace_or_replace<Transform>(entity, Transform{start});
+        registry.emplace_or_replace<FindPath>(entity, FindPath{goal});
         return entity;
     }
 
@@ -28,8 +28,8 @@ namespace {
 }
 
 TEST_CASE("PathfinderSystem resolves a FindPath request", "[pathfinder_system][pathfinding]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
 
@@ -71,8 +71,8 @@ TEST_CASE("PathfinderSystem resolves a FindPath request", "[pathfinder_system][p
 }
 
 TEST_CASE("PathfinderSystem path length is optimal on an open grid", "[pathfinder_system][pathfinding]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
 
@@ -91,8 +91,8 @@ TEST_CASE("PathfinderSystem path length is optimal on an open grid", "[pathfinde
 }
 
 TEST_CASE("PathfinderSystem handles several requests in one update", "[pathfinder_system]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
     
@@ -119,8 +119,8 @@ TEST_CASE("PathfinderSystem handles several requests in one update", "[pathfinde
 }
 
 TEST_CASE("PathfinderSystem ignores entities without a request", "[pathfinder_system]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
 
@@ -145,8 +145,8 @@ TEST_CASE("PathfinderSystem ignores entities without a request", "[pathfinder_sy
     }
 
     SECTION("an empty registry does not crash"){
-        Registry registry2;
-        registry2.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+        entt::registry registry2;
+        registry2.ctx().insert_or_assign<Grid2>(make_open_grid());
 
         PathfinderSystem world2;
         world2.init(registry2);
@@ -156,8 +156,8 @@ TEST_CASE("PathfinderSystem ignores entities without a request", "[pathfinder_sy
 }
 
 TEST_CASE("PathfinderSystem replaces an existing FollowPath", "[pathfinder_system]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
 
@@ -178,8 +178,8 @@ TEST_CASE("PathfinderSystem replaces an existing FollowPath", "[pathfinder_syste
 }
 
 TEST_CASE("PathfinderSystem does not re-run a consumed request", "[pathfinder_system]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
 
@@ -197,8 +197,8 @@ TEST_CASE("PathfinderSystem does not re-run a consumed request", "[pathfinder_sy
 }
 
 TEST_CASE("PathfinderSystem edge cases for start and goal", "[pathfinder_system][pathfinding]"){
-    Registry registry;
-    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    entt::registry registry;
+    registry.ctx().insert_or_assign<Grid2>(make_open_grid());
     PathfinderSystem world;
     world.init(registry);
 

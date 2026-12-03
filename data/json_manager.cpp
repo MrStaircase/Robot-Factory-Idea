@@ -9,7 +9,7 @@ JsonManager::JsonManager(){
 }
 
 void JsonManager::serialize_entity(
-    const Registry& registry,
+    const entt::registry& registry,
     entt::entity entity,
     nlohmann::json& json
 ) const {
@@ -32,7 +32,7 @@ void JsonManager::serialize_entity(
 }
 
 void JsonManager::deserialize_entity(
-    Registry& registry,
+    entt::registry& registry,
     entt::entity entity,
     const nlohmann::json& json
 ) const {

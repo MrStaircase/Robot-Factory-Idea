@@ -28,7 +28,7 @@ SDL_Renderer* SdlDraw::renderer(){
     return _renderer;
 }
 
-void SdlDraw::render_scene(const Registry& registry){
+void SdlDraw::render_scene(const entt::registry& registry){
     SDL_SetRenderDrawColor(_renderer, 30, 35, 45, 255);
     SDL_RenderClear(_renderer);
     
@@ -42,7 +42,7 @@ void SdlDraw::present(){
     SDL_RenderPresent(_renderer);
 }
 
-void SdlDraw::draw(const Registry& registry){
+void SdlDraw::draw(const entt::registry& registry){
     render_scene(registry);
     present();
 }

@@ -2,7 +2,7 @@
 
 #include <SDL3/SDL.h>
 #include "draw-contract/idraw.hpp"
-#include "registry.hpp"
+#include <entt/entt.hpp>
 
 
 class SdlDrawManager{};
@@ -22,10 +22,10 @@ public:
     SDL_Window* window();
     SDL_Renderer* renderer();
     
-    void render_scene(const Registry&);
+    void render_scene(const entt::registry&);
     void present();
 
-    void draw(const Registry&) override;
+    void draw(const entt::registry&) override;
     const std::vector<Event> get_events() override;
     const std::vector<SDL_Event> get_raw_events();
 };

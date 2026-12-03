@@ -2,15 +2,15 @@
 
 #include "core/program.hpp"
 #include "system/system.hpp"
-#include "registry.hpp"
+#include <entt/entt.hpp>
 
 class ProgramSystem : public System{
 public:
     static constexpr std::size_t MAX_COMMANDS_PER_TICK = 10;
 
-    void init(Registry& registry) override { }
+    void init(entt::registry& registry) override { }
 
-    void iterate(Registry& registry) override {
+    void iterate(entt::registry& registry) override {
         auto view = registry.view<Program>();
 
         for (entt::entity entity : view){
@@ -34,11 +34,11 @@ public:
         }
     }
 
-    void event(Registry& registry, const Event& event) override {
+    void event(entt::registry& registry, const Event& event) override {
 
     }
     
-    void quit(Registry& registry) override {
+    void quit(entt::registry& registry) override {
 
     }
 };

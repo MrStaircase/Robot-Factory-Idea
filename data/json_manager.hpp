@@ -2,7 +2,7 @@
 
 #include <functional>
 #include "nlohmann/json.hpp"
-#include "registry.hpp"
+#include <entt/entt.hpp>
 
 namespace{
     template<typename T>
@@ -20,19 +20,19 @@ namespace{
 class JsonManager {
 private:
     using Serializer = void(*)(
-        const Registry&,
+        const entt::registry&,
         entt::entity,
         nlohmann::json&
     );
 
     using Deserializer = void(*)(
-        Registry&,
+        entt::registry&,
         entt::entity,
         const nlohmann::json&
     );
 
     using HasComponent = bool(*)(
-        const Registry&,
+        const entt::registry&,
         entt::entity
     );
 
@@ -47,7 +47,7 @@ private:
 
     template<typename T>
     static void serialize_component(
-        const Registry& registry,
+        const entt::registry& registry,
         entt::entity entity,
         nlohmann::json& json
     ){
@@ -60,7 +60,7 @@ private:
 
     template <typename T>
     static void deserialize_component(
-        Registry& registry,
+        entt::registry& registry,
         entt::entity entity,
         const nlohmann::json& json
     ) {
@@ -72,7 +72,7 @@ private:
     }
 
     template <typename T>
-    static bool has_component(const Registry& registry, entt::entity entity) {
+    static bool has_component(const entt::registry& registry, entt::entity entity) {
         return registry.all_of<T>(entity);
     }
     
@@ -96,13 +96,13 @@ public:
     }
 
     void serialize_entity(
-        const Registry&,
+        const entt::registry&,
         entt::entity,
         nlohmann::json&
     ) const;
 
     void deserialize_entity(
-        Registry&,
+        entt::registry&,
         entt::entity,
         const nlohmann::json&
     ) const;

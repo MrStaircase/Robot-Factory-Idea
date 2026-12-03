@@ -3,7 +3,7 @@
 #include "draw-contract/idraw.hpp"
 #include "draw-contract/event.hpp"
 #include "sdl_draw.hpp"
-#include "registry.hpp"
+#include <entt/entt.hpp>
 
 class ImguiDraw: public IDraw{
 private:
@@ -18,6 +18,6 @@ public:
     ImguiDraw(const ImguiDraw&) = delete;
     ImguiDraw& operator=(const ImguiDraw&) = delete;
     
-    void draw(const Registry&) override;
+    void draw(const entt::registry&) override;
     const std::vector<Event> get_events() override;
 };

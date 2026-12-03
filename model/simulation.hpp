@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registry.hpp"
+#include <entt/entt.hpp>
 #include "system/system_manager.hpp"
 #include "data-contract/data-request.hpp"
 #include "draw-contract/event.hpp"
@@ -12,7 +12,7 @@ private:
     SystemManager& _system_manager;
     
 public:
-    Registry registry;
+    entt::registry registry;
     DataRequest data_request = DataRequest::NONE;
 
     Simulation(SystemManager&);
