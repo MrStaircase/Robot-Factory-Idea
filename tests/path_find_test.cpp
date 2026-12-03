@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "path_find.hpp"
+#include "core/path_find.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -66,7 +66,8 @@ void check_path(
 TEST_CASE("Pathfinder cardinal movement", "[pathfinder][cardinal]") {
     Grid2 grid = make_grid(10, 10);
     // Grid2 grid = make_grid(3, 3);
-    Pathfinder pathfinder{grid};
+    Pathfinder pathfinder;
+    pathfinder._grid = grid;
 
     SECTION("Finds a straight horizontal path") {
         const Position start{1, 2};
@@ -119,7 +120,8 @@ TEST_CASE("Pathfinder cardinal movement", "[pathfinder][cardinal]") {
 
 TEST_CASE("Pathfinder diagonal movement", "[pathfinder][diagonal]") {
     Grid2 grid = make_grid(10, 10);
-    Pathfinder pathfinder{grid};
+    Pathfinder pathfinder;
+    pathfinder._grid = grid;
 
     SECTION("Finds a diagonal path") {
         const Position start{1, 1};
@@ -204,7 +206,9 @@ TEST_CASE("Pathfinder uses traversal weights", "[pathfinder][weights]") {
     weights.emplace(Position{2, 1}, 10.0f);
     weights.emplace(Position{3, 1}, 10.0f);
 
-    Pathfinder pathfinder{weights, grid};
+    Pathfinder pathfinder;
+    pathfinder._grid = grid;
+    pathfinder._weights = weights;
 
     const Position start{0, 1};
     const Position goal{4, 1};
@@ -234,7 +238,9 @@ TEST_CASE("Pathfinder A* agrees with Dijkstra", "[pathfinder][optimality]") {
         weights.emplace(Position{x, 6}, 4.0f);
     }
 
-    Pathfinder pathfinder{weights, grid};
+    Pathfinder pathfinder;
+    pathfinder._grid = grid;
+    pathfinder._weights = weights;
 
     const Position start{1, 1};
     const Position goal{18, 18};
@@ -282,7 +288,9 @@ TEST_CASE("Pathfinder reports unreachable goals", "[pathfinder][unreachable]") {
         weights.emplace(Position{2, y}, Pathfinder::UNPASSABLE);
     }
 
-    Pathfinder pathfinder{weights, grid};
+    Pathfinder pathfinder;
+    pathfinder._grid = grid;
+    pathfinder._weights = weights;
 
     REQUIRE_THROWS_AS(
         pathfinder.a_star_cardinal(Position{0, 2}, Position{4, 2}),

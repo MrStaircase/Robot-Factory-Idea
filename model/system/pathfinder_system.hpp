@@ -20,20 +20,11 @@ struct FollowPath{
     std::vector<Vector2I> path;
 };
 
-class WorldSystem : public System{
+class PathfinderSystem : public System{
 private:
+    Pathfinder _path_finder;
 public:
-    void find_path(const entt::entity&, const Transform&, FindPath&);
-    using find_path_function = std::function<void(const entt::entity&, const Transform&, FindPath&)>;
-    
-    Registry& registry;
-    Grid2 grid;
-
-    WorldSystem() = delete;
-
-    WorldSystem(Registry&);
-    WorldSystem(Registry&, const Grid2&);
-    WorldSystem(Registry&, Grid2&&);
+    std::vector<Vector2I> find_path(const Transform&, FindPath&);
 
     void init(Registry&) override ;
     void iterate(Registry&) override ;

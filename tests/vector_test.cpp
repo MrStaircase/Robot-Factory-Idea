@@ -276,7 +276,7 @@ TEST_CASE("Vector2 initialiers", "[Vector]"){
     c.y += 7.0f;
     REQUIRE(c == Vector{6.0f, 7.0f});
 
-    Vector2 d;
+    Vector2F d;
 
     d.x = 6.0f;
     d.y += 7.0f;

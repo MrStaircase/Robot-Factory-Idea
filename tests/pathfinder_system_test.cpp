@@ -29,7 +29,8 @@ namespace {
 
 TEST_CASE("PathfinderSystem resolves a FindPath request", "[pathfinder_system][pathfinding]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
 
     const Vector2I start{0, 0};
@@ -71,7 +72,8 @@ TEST_CASE("PathfinderSystem resolves a FindPath request", "[pathfinder_system][p
 
 TEST_CASE("PathfinderSystem path length is optimal on an open grid", "[pathfinder_system][pathfinding]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
 
     const Vector2I start{1, 1};
@@ -90,7 +92,8 @@ TEST_CASE("PathfinderSystem path length is optimal on an open grid", "[pathfinde
 
 TEST_CASE("PathfinderSystem handles several requests in one update", "[pathfinder_system]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
     
     const Vector2I goal_a{4, 0};
@@ -117,7 +120,8 @@ TEST_CASE("PathfinderSystem handles several requests in one update", "[pathfinde
 
 TEST_CASE("PathfinderSystem ignores entities without a request", "[pathfinder_system]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
 
     SECTION("an entity with only a Transform is untouched"){
@@ -142,16 +146,19 @@ TEST_CASE("PathfinderSystem ignores entities without a request", "[pathfinder_sy
 
     SECTION("an empty registry does not crash"){
         Registry registry2;
-        WorldSystem world2{registry2, make_open_grid()};
-        world2.init(registry);
+        registry2.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
 
-        CHECK_NOTHROW(world2.iterate(registry));
+        PathfinderSystem world2;
+        world2.init(registry2);
+
+        CHECK_NOTHROW(world2.iterate(registry2));
     }
 }
 
 TEST_CASE("PathfinderSystem replaces an existing FollowPath", "[pathfinder_system]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
 
     const Vector2I goal{5, 5};
@@ -172,7 +179,8 @@ TEST_CASE("PathfinderSystem replaces an existing FollowPath", "[pathfinder_syste
 
 TEST_CASE("PathfinderSystem does not re-run a consumed request", "[pathfinder_system]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
 
     const entt::entity entity = make_path_request(registry, Vector2I{0, 0}, Vector2I{4, 4});
@@ -190,7 +198,8 @@ TEST_CASE("PathfinderSystem does not re-run a consumed request", "[pathfinder_sy
 
 TEST_CASE("PathfinderSystem edge cases for start and goal", "[pathfinder_system][pathfinding]"){
     Registry registry;
-    WorldSystem world{registry, make_open_grid()};
+    registry.get_registry().ctx().insert_or_assign<Grid2>(make_open_grid());
+    PathfinderSystem world;
     world.init(registry);
 
     SECTION("start equals goal"){

@@ -10,18 +10,6 @@ bool Pathfinder::vector_priority::operator>(const vector_priority& other) const{
     return priority > other.priority;
 }
 
-Pathfinder::Pathfinder(const Grid2& __grid) : _grid(__grid) { }
-
-Pathfinder::Pathfinder(
-    const std::unordered_map<Vector2I, float>& __weights,
-    const Grid2& __grid
-) : _weights(__weights), _grid(__grid) { }
-
-Pathfinder::Pathfinder(
-    std::unordered_map<Vector2I, float>&& __weights,
-    const Grid2& __grid 
-) : _weights(std::move(__weights)), _grid(__grid) { }
-
 std::vector<Vector2I> Pathfinder::reconstruct_path(
     const std::unordered_map<Vector2I, Vector2I>& came_from,
     Vector2I current

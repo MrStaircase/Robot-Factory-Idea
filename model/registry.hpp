@@ -95,7 +95,11 @@ public:
         registry.remove<Component>(entity);
     }
 
-    const entt::registry& get_registry() const{
+    entt::registry& get_registry() {
+        return registry;
+    }
+
+    const entt::registry& get_registry() const {
         return registry;
     }
 };

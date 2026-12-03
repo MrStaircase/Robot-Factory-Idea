@@ -8,8 +8,6 @@ class ProgramSystem : public System{
 public:
     static constexpr std::size_t MAX_COMMANDS_PER_TICK = 10;
 
-    ProgramSystem() {}
-
     void init(Registry& registry) override { }
 
     void iterate(Registry& registry) override {

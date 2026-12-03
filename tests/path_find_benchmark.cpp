@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/benchmark/catch_benchmark.hpp>
 
-#include "path_find.hpp"
+#include "core/path_find.hpp"
 
 #include <unordered_map>
 #include <vector>
@@ -22,7 +22,8 @@ Grid2 make_benchmark_grid(int width, int height) {
 TEST_CASE("Pathfinder benchmarks", "[.benchmark]") {
     SECTION("64x64 open grid") {
         Grid2 grid = make_benchmark_grid(64, 64);
-        Pathfinder pathfinder{grid};
+        Pathfinder pathfinder;
+        pathfinder._grid = grid;
 
         const Vector2I start{0, 0};
         const Vector2I goal{63, 63};
@@ -46,7 +47,8 @@ TEST_CASE("Pathfinder benchmarks", "[.benchmark]") {
 
     SECTION("128x128 open grid") {
         Grid2 grid = make_benchmark_grid(128, 128);
-        Pathfinder pathfinder{grid};
+        Pathfinder pathfinder;
+        pathfinder._grid = grid;
 
         const Vector2I start{0, 0};
         const Vector2I goal{127, 127};
@@ -70,7 +72,8 @@ TEST_CASE("Pathfinder benchmarks", "[.benchmark]") {
 
     SECTION("256x256 open grid") {
         Grid2 grid = make_benchmark_grid(256, 256);
-        Pathfinder pathfinder{grid};
+        Pathfinder pathfinder;
+        pathfinder._grid = grid;
 
         const Vector2I start{0, 0};
         const Vector2I goal{255, 255};
@@ -126,7 +129,9 @@ TEST_CASE("Pathfinder benchmark - heavily obstructed grid", "[obstructed][.bench
         }
     }
 
-    const Pathfinder pathfinder{weights, grid};
+    Pathfinder pathfinder;
+    pathfinder._grid = grid;
+    pathfinder._weights = weights;
 
     BENCHMARK("A* cardinal - 30% obstacles") {
         return pathfinder.a_star_cardinal(start, goal);

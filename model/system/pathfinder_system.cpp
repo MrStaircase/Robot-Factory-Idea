@@ -1,29 +1,25 @@
 #include "system/pathfinder_system.hpp"
 
-WorldSystem::WorldSystem(Registry& _registry) : registry(_registry) { }
-
-WorldSystem::WorldSystem(Registry& _registry, const Grid2& _grid) :
-    registry(_registry), grid(_grid) { }
-
-WorldSystem::WorldSystem(Registry& _registry, Grid2&& _grid) :
-    registry(_registry), grid(std::move(_grid)) { }
-
-void WorldSystem::find_path(const entt::entity& entity, const Transform& t, FindPath& f){
-    Pathfinder::WeightMap weight_map{};
-    Pathfinder pathfinder{weight_map, grid};
-
-    FollowPath path{pathfinder.a_star_cardinal(t.position, f.goal)};
-    
-    registry.remove<FindPath>(entity);
-    registry.set<FollowPath>(entity, path);
+std::vector<Vector2I> PathfinderSystem::find_path(const Transform& t, FindPath& f){
+    return _path_finder.a_star_cardinal(t.position, f.goal);
 }
 
-void WorldSystem::init(Registry& registry){}
+void PathfinderSystem::init(Registry& registry){
+    if (registry.get_registry().ctx().contains<Grid2>()){
+        _path_finder._grid = registry.get_registry().ctx().get<Grid2>();
+    }
+}
 
-void WorldSystem::iterate(Registry& registry){
+void PathfinderSystem::iterate(Registry& registry){
     for(const entt::entity& entity : registry.view<Transform, FindPath>()){
         const Transform& t = registry.get<Transform>(entity);
         FindPath& f = registry.get<FindPath>(entity);
-        find_path(entity, t, f);
+        FollowPath path{find_path(t, f)};
+        registry.remove<FindPath>(entity);
+        registry.set<FollowPath>(entity, path);
     }
 }
+
+
+void PathfinderSystem::event(Registry&, const Event&){}
+void PathfinderSystem::quit(Registry&){}

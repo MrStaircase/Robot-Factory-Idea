@@ -10,10 +10,10 @@
 
 class Pathfinder{
 private:
-    std::unordered_map<Vector2I, float> _weights;
-    const Grid2& _grid;
-    
+
 public:
+    std::unordered_map<Vector2I, float> _weights;
+    Grid2 _grid;
     struct vector_priority{
         Vector2I vector;
         float priority;
@@ -25,17 +25,6 @@ public:
     using WeightMap = std::unordered_map<Vector2I, float>;
 
     inline static float constexpr UNPASSABLE = -1;
-
-    Pathfinder(const Grid2&);
-
-    Pathfinder(
-        const std::unordered_map<Vector2I, float>&,
-        const Grid2&
-    );
-    Pathfinder(
-        std::unordered_map<Vector2I, float>&&,
-        const Grid2&
-    );
 
     std::vector<Vector2I> reconstruct_path(
         const std::unordered_map<Vector2I, Vector2I>&,
