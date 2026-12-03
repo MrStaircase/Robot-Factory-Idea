@@ -35,4 +35,12 @@ public:
             }
         }
     }
+
+    void event(Registry& registry, const Event& event) override {
+
+    }
+    
+    void quit(Registry& registry) override {
+
+    }
 };
