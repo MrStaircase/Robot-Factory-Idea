@@ -1,5 +1,13 @@
 #include "simulation.hpp"
 
+#include "system/pathfinder_system.hpp"
+#include "system/movement_system.hpp"
+
+Simulation::Simulation(){
+    _systems.push_back(std::make_unique<PathfinderSystem>());
+    _systems.push_back(std::make_unique<MovementSystem>());
+}
+
 SimulationState Simulation::init() {
     for (std::unique_ptr<System>& system : _systems){
         system->init(_registry);
@@ -27,10 +35,4 @@ entt::registry& Simulation::registry() {
 
 const entt::registry& Simulation::registry() const {
     return _registry;
-}
-
-void Simulation::quit() {
-    for (std::unique_ptr<System>& system : _systems){
-        system->quit(_registry);
-    }
 }

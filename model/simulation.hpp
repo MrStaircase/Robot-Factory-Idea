@@ -1,7 +1,7 @@
 #pragma once
 
 #include <entt/entt.hpp>
-#include "system/system_manager.hpp"
+#include "system/system.hpp"
 #include "data-contract/data-request.hpp"
 #include "draw-contract/event.hpp"
 
@@ -15,6 +15,8 @@ private:
     
 public:
     DataRequest data_request = DataRequest::NONE;
+
+    Simulation();
     
     SimulationState init();
     SimulationState event(const Event&);
@@ -22,6 +24,4 @@ public:
 
     entt::registry& registry();
     const entt::registry& registry() const;
-
-    void quit();
 };

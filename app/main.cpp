@@ -1,11 +1,13 @@
-#include "application.hpp"
-#include "system/system_manager.hpp"
+#include "simulation.hpp"
 #include "json_data.hpp"
 #include "sdl_draw.hpp"
 
 #if EDIT_MODE
     #include "editor.hpp"
 #endif
+
+#include "application.hpp"
+
 
 int main(){
     Simulation simulation;

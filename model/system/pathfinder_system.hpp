@@ -29,5 +29,4 @@ public:
     void init(entt::registry&) override ;
     void iterate(entt::registry&) override ;
     void event(entt::registry&, const Event&) override ;
-    void quit(entt::registry&) override ;
 };

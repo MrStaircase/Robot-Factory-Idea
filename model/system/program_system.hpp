@@ -37,8 +37,4 @@ public:
     void event(entt::registry& registry, const Event& event) override {
 
     }
-    
-    void quit(entt::registry& registry) override {
-
-    }
 };

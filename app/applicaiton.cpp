@@ -16,7 +16,6 @@ SimulationState Application::iterate(){
     SimulationState state;
     for (const Event& event : _draw.get_events()){
         if (event.type == EventType::QUIT){
-            _simulation.quit();
             return SimulationState::QUIT;
         }
         // FAILURE checkup in the loop are ommited for simplicity
@@ -25,21 +24,21 @@ SimulationState Application::iterate(){
     state = _simulation.iterate();
 
     if (_simulation.data_request == DataRequest::LOAD){
-        _data.load(_simulation.registry, "temp_save.json");
+        _data.load(_simulation.registry(), "temp_save.json");
     }
 
     if (_simulation.data_request == DataRequest::SAVE){
-        _data.save(_simulation.registry, "temp_save.json");
+        _data.save(_simulation.registry(), "temp_save.json");
     }
 
-    _draw.draw(_simulation.registry);
+    _draw.draw(_simulation.registry());
 
     return state;
 }
 
 void Application::run() {
     SimulationState state = _simulation.init();
-    fill_example_registry(_simulation.registry);
+    fill_example_registry(_simulation.registry());
     while (state == SimulationState::CONTINUE){
         while(_tick_rate.check_trigger(Timer::get_current(), FRAME_TIME)){
             state = iterate();
@@ -48,5 +47,4 @@ void Application::run() {
             }
         }
     }
-    _simulation.quit();
 }

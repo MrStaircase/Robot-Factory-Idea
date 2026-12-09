@@ -22,4 +22,3 @@ void PathfinderSystem::iterate(entt::registry& registry){
 
 
 void PathfinderSystem::event(entt::registry&, const Event&){}
-void PathfinderSystem::quit(entt::registry&){}

@@ -21,7 +21,3 @@ void MovementSystem::iterate(entt::registry& registry){
 void MovementSystem::event(entt::registry&, const Event&){
 
 }
-
-void MovementSystem::quit(entt::registry&){
-
-}
