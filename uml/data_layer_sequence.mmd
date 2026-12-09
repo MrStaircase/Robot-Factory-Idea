@@ -1,0 +1,47 @@
+sequenceDiagram
+    participant a as Application
+    participant d as JsonData
+
+    note over a, d: The data layer
+    note over d: Knows of registry,<br/>and some of its components
+
+rect rgb(50, 50, 0)
+    a ->> d: (main) creates and owns
+    create participant cd@{"type": "collections"} as Component Factory
+    d ->> cd: creates and owns 
+    note over cd: The save/load logic of serilizable components
+    cd -->> d: return
+    d -->> a: return
+end
+
+    a ->> a: query simulation for save/load request
+
+    opt If save/load request
+        a ->> a: gets simulation registry
+        alt Save 
+        a ->>+ d: save(const registry&)
+        else load
+        a ->> d: load(registry&)
+        end
+        loop For each entity
+            alt Save 
+            d ->>+ d: serialize_entity(const registry&, entity)
+            else load
+            d ->> d: deserialize_entity(registry&, entity)
+            end
+            loop For each component factory
+
+                alt Save
+                d ->>+ cd: serialize(const T&, json)
+                else Load
+                d ->> cd: deserialize(T&, const json)
+                end
+                cd -->>- d: return
+            end
+            deactivate d
+        end
+        d -->>- a: return
+    end
+
+
+    note over a, cd: quit process is trivial

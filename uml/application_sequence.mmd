@@ -1,0 +1,52 @@
+sequenceDiagram
+    actor p as Player
+
+rect rgb(50, 50, 0)
+    create participant a as Application
+    p ->> a: open
+
+    create participant s as Simulation
+    a ->> s: creates default
+    s -->> a: exposes world registry
+
+    create participant d as Database
+    a ->> d: creates data manager
+    a ->>+ d: change world registry according to existing data
+    d -->>- a: done
+
+    create participant w as Window / Editor
+    a ->> w: creates editor if edit_mode else window
+end
+
+    p -->> w: input events
+
+    loop gameplay_loop
+        a ->> w: present world registry (60 fps)
+        
+        a ->>+ s: apply update (5 ups)
+        s -->>- a: all good / failure
+
+        a ->> w: query events (???60 ups)
+
+        alt Normal events
+            a -->> s: event occured
+        else Quit event
+        rect rgb(100, 0, 0)
+            destroy w
+            a ->> w: closes
+
+            a ->>+ d: save registry
+            d -->>- a: done
+
+            destroy d
+            a ->> d: closees
+
+            destroy s
+            a ->> s: closes
+
+            destroy a
+            a -->> p: closes
+        end
+        end
+    end
+

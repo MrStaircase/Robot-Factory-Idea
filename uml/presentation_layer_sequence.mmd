@@ -1,0 +1,38 @@
+sequenceDiagram
+    actor p as Player
+    participant a as Application
+    participant d as Sdl_Draw
+
+    note over a, d: The presentaiton layer<br/>edit_mode = false
+    note over d: Knows of registry,<br/>and some of its components
+
+rect rgb(50, 50, 0)
+    a ->> d: (main) creates and owns
+    create participant cd@{"type": "collections"} as Component Draw
+    d ->> cd: creates and owns 
+    note over cd: The draw logic of drawable components
+    cd -->> d: return
+    d -->> a: return
+end
+
+loop Presentation process 60 fps
+    a ->> a: gets simulation registry
+
+    a ->>+ d: present(const registry&)
+    loop  For each entity tagged visible
+        d ->>+ cd: present(const registry&, entity)
+        cd -->>- d: return
+    end
+    d -->>- a: return
+end
+
+loop Event process
+    p ->>+ d: input event
+    d ->>- d: stores event
+
+    a ->>+ d: get_events()<br/>? 60 ups
+    d ->> d: prepare events and clears cache
+    d -->>- a: returns events
+end
+
+    note over a, cd: quit process is trivial

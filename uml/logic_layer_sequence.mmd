@@ -1,0 +1,52 @@
+sequenceDiagram
+    participant a as Application
+    participant s as Simulation
+
+    note over a, s: The logic layer
+    note over s: No knowledge of the<br/>data and presentation layers
+
+rect rgb(50, 50, 0)
+    
+    a ->>+ s: creates
+    
+    create participant r as entt::registry
+    s ->> r: creates and owns
+    r -->> s: return
+
+    create participant sys@{"type": "collections"} as Systems
+    s ->> sys: creates and owns
+    note over sys: The iterative logic<br/>implemented as systems
+    sys -->> s: return
+
+    s -->>- a: return
+
+    note over a, r: registry is accessible for Application<br/>either as public attribute are through access methods
+
+    a ->> a: checks data layer<br/>for existing registry
+end
+
+    a ->>+ s: iterate()
+    s ->>+ sys: iterate(registry&)
+    sys -->> r: reads and edits
+    sys -->>- s: return
+    s -->>- a: returns status
+    note over a, s: If error occured return Failure<br/>else return Continue
+    note over a, s: event() is similar
+
+rect rgb(100, 0, 0)
+
+    a ->> s: quit()
+
+    s ->> sys: quit(registry&)
+    note over sys: Prepares registry for save<br/>e.g. don't save whole path but only goal
+    destroy sys
+    sys -->> s: return
+
+    s -->> a: return 
+
+    a ->> a: saves registry
+    a ->> s: final destruction
+
+    destroy r
+    s ->> r: destory
+end

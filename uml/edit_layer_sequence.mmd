@@ -1,0 +1,62 @@
+sequenceDiagram
+    actor p as Player
+    participant a as Application
+    participant d as ImGui_Draw
+
+    note over a, d: The presentaiton layer<br/>edit_mode = true
+    note over d: Knows of registry,<br/>and some(or all) of its components
+
+rect rgb(50, 50, 0)
+    create participant sdl as Sdl_Draw
+    a ->> sdl: (main) creates and owns
+
+    a ->> d: (main) creates and owns<br/> injects Sdl_Draw
+    create participant cd@{"type": "collections"} as Component Draw
+    d ->> cd: creates and owns 
+    note over cd: The draw logic of editable components
+    cd -->> d: return
+    d -->> a: return
+end
+
+loop Presentation process 60 fps
+    a ->> a: gets simulation registry
+
+    a ->>+ d: present(const registry&)
+
+    d ->>+ sdl: draw(const registry&)
+    sdl -->>- d: return
+
+    loop  For each entity
+        d ->>+ cd: present(const registry&, entity)
+        cd -->>- d: return
+    end
+
+    d ->>+ sdl: present()
+    sdl -->>- d: return
+    
+    d -->>- a: return
+end
+
+loop Event process
+    p ->>+ sdl: input event
+    sdl ->>- sdl: stores event
+
+    a ->>+ d: get_events()<br/>? 60 ups
+    d ->>+ sdl: get_raw_events()
+
+    sdl -->>- d: return raw SDL events
+
+    loop For each event
+        alt If edit event
+            note over d, cd: This is only illustrative, in fact the drawing of<br/>components already includes event handling
+            d ->>+ cd: handle event
+            cd -->>- d: return
+        else If game event
+            d ->> d: stores game event
+        end
+    end
+
+    d -->>- a: returns game events
+end
+
+    note over a, cd: quit process is trivial
