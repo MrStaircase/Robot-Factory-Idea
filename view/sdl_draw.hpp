@@ -7,11 +7,11 @@
 
 class SdlDraw: public IDraw{
 private:
-    SdlDrawManager& _manager;
+    SdlDrawManager _manager;
     SDL_Window* _window = nullptr;
     SDL_Renderer* _renderer = nullptr;
 public:
-    SdlDraw(SdlDrawManager&);
+    SdlDraw();
     ~SdlDraw();
 
     SdlDraw(const SdlDraw&) = delete;

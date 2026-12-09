@@ -1,8 +1,6 @@
 #include "json_data.hpp"
 #include "fstream"
 
-JsonData::JsonData(JsonManager& manager): _manager(manager) {}
-
 void JsonData::save(const entt::registry& registry, const std::string& filename) {
     nlohmann::json data;
     data["entities"] = nlohmann::json::array();

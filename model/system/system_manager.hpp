@@ -5,6 +5,7 @@
 #include <memory>
 
 class SystemManager{
+private:
     std::vector<std::unique_ptr<System>> _systems;
 public:
     SystemManager();

@@ -6,9 +6,8 @@
 
 class JsonData: public IData{
 private:
-    JsonManager& _manager;
+    JsonManager _manager;
 public:
-    JsonData(JsonManager& manager);
     void save(const entt::registry&, const std::string&) override;
     bool load(entt::registry&, const std::string&) override;
 };

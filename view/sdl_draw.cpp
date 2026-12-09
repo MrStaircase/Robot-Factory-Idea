@@ -1,6 +1,6 @@
 #include "sdl_draw.hpp"
 
-SdlDraw::SdlDraw(SdlDrawManager& manager): _manager(manager) {
+SdlDraw::SdlDraw(){
     if (!SDL_Init(SDL_INIT_VIDEO)){
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return;

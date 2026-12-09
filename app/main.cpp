@@ -8,14 +8,9 @@
 #endif
 
 int main(){
-    JsonManager json_manager;
-    SdlDrawManager sdl_draw_manager;
-    SystemManager system_manager;
-
-    JsonData json_data{json_manager};
-    SdlDraw sdl_draw{sdl_draw_manager};
-
-    Simulation simulation{system_manager};
+    Simulation simulation;
+    JsonData json_data;
+    SdlDraw sdl_draw;
 
 #if EDIT_MODE
     ImguiDraw imgui_draw{sdl_draw};
