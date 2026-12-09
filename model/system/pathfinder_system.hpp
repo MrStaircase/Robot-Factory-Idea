@@ -6,10 +6,10 @@
 #include "core/path_finder.hpp"
 #include "core/find_path.hpp"
 #include "core/transform.hpp"
+#include "core/follow_path.hpp"
+#include "core/solid.hpp"
 
 #include <functional>
-
-struct Solid{};
 
 class PathfinderSystem : public System{
 private:

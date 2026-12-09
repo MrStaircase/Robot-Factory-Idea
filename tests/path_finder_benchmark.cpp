@@ -1,7 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/benchmark/catch_benchmark.hpp>
 
-#include "core/path_find.hpp"
+#include "core/vector.hpp"
+#include "core/grid.hpp"
+#include "core/path_finder.hpp"
 
 #include <unordered_map>
 #include <vector>

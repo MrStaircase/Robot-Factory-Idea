@@ -1,7 +1,9 @@
 #pragma once
 
 #include "system.hpp"
-#include "system/pathfinder_system.hpp"
+
+#include "core/transform.hpp"
+#include "core/follow_path.hpp"
 
 class MovementSystem : public System{
 public:

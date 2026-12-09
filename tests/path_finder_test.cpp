@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "core/path_find.hpp"
+#include "core/path_finder.hpp"
 
 #include <algorithm>
 #include <cmath>
