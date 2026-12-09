@@ -1,4 +1,5 @@
 #include "system/pathfinder_system.hpp"
+#include "core/follow_path.hpp"
 
 std::vector<Vector2I> PathfinderSystem::find_path(const Transform& t, FindPath& f){
     return _path_finder.a_star_cardinal(t.position, f.goal);

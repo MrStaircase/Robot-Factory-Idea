@@ -1,24 +1,15 @@
 #pragma once
 
-#include <entt/entt.hpp>
-#include "core/grid.hpp"
-#include "core/path_find.hpp"
 #include "system/system.hpp"
+#include <entt/entt.hpp>
+
+#include "core/path_finder.hpp"
+#include "core/find_path.hpp"
+#include "core/transform.hpp"
+
 #include <functional>
 
 struct Solid{};
-
-struct Transform{
-    Vector2I position;
-};
-
-struct FindPath{
-    Vector2I goal;
-};
-
-struct FollowPath{
-    std::vector<Vector2I> path;
-};
 
 class PathfinderSystem : public System{
 private:
