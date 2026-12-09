@@ -1,14 +1,24 @@
 #pragma once
 
+#include "imgui.h"
+#include "imgui_impl_sdl3.h"
+#include "imgui_impl_sdlrenderer3.h"
+
 #include "draw-contract/idraw.hpp"
 #include "event.hpp"
 #include "sdl_draw.hpp"
 #include <entt/entt.hpp>
 
+#include "editable/ieditable.hpp"
+#include <memory>
+
 class ImguiDraw: public IDraw{
 private:
 
     SdlDraw& _sdl_draw;
+
+    std::vector<std::unique_ptr<IEditable>> _editables;
+    void register_editables();
     
 public:
 

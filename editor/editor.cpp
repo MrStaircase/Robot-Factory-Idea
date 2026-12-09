@@ -1,10 +1,10 @@
 #include "editor.hpp"
 
-#include "imgui.h"
-#include "imgui_impl_sdl3.h"
-#include "imgui_impl_sdlrenderer3.h"
+#include "editable/find_path_edit.hpp"
 
-#include "system/pathfinder_system.hpp"
+void ImguiDraw::register_editables(){
+    _editables.push_back(std::make_unique<FindPathEdit>());
+}
 
 ImguiDraw::ImguiDraw(SdlDraw& sdl_draw): _sdl_draw(sdl_draw){
     ImGui::CreateContext();
@@ -23,6 +23,8 @@ ImguiDraw::ImguiDraw(SdlDraw& sdl_draw): _sdl_draw(sdl_draw){
     
     ImGuiIO& io = ImGui::GetIO();
     io.IniFilename = nullptr; // Disables both loading from and saving to imgui.ini
+
+    register_editables();
 }
 
 ImguiDraw::~ImguiDraw(){
@@ -43,14 +45,9 @@ void ImguiDraw::draw(entt::registry& registry){
     ImGui::NewFrame();
     ImGui::Begin("Editor");
 
-    for (entt::entity e : registry.view<Transform>()){
-        Transform& t = registry.get<Transform>(e);
-        
-        ImGui::SliderInt("x", &x, 0, 7);
-        ImGui::SliderInt("y", &y, 0, 5);
-        
-        if (ImGui::Button("find path")){
-            registry.emplace_or_replace<FindPath>(e, Vector2I{x, y});
+    for (entt::entity e : registry.view<entt::entity>()){
+        for (std::unique_ptr<IEditable>& editable : _editables){
+            editable->draw(registry, e);
         }
     }
     
