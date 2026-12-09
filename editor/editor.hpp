@@ -1,7 +1,7 @@
 #pragma once
 
 #include "draw-contract/idraw.hpp"
-#include "draw-contract/event.hpp"
+#include "event.hpp"
 #include "sdl_draw.hpp"
 #include <entt/entt.hpp>
 

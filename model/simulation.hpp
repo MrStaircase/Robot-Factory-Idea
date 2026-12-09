@@ -2,8 +2,8 @@
 
 #include <entt/entt.hpp>
 #include "system/system.hpp"
-#include "data-contract/data-request.hpp"
-#include "draw-contract/event.hpp"
+#include "data-request.hpp"
+#include "event.hpp"
 
 enum class SimulationState{CONTINUE, QUIT, FAILURE};
 
