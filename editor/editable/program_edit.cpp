@@ -1,66 +1,5 @@
 #include "program_edit.hpp"
 
-struct FindPathStart
-{
-    Vector2I target;
-
-    void operator()(entt::registry& registry, entt::entity entity) const
-    {
-        registry.emplace<FindPath>(entity, target);
-    }
-};
-
-CommandResult find_path_check(const entt::registry& registry, entt::entity entity)
-{
-    if (!registry.any_of<FindPath, FollowPath>(entity))
-    {
-        return CommandResult::DONE;
-    }
-    return CommandResult::INPROGRESS;
-}
-
-Command make_find_path_command(int x, int y)
-{
-    Command command;
-    command.start = FindPathStart{Vector2I{x, y}};
-    command.check = find_path_check;
-    command.clean = Command::do_nothing;
-    return command;
-}
-
-struct WaitStart
-{
-    std::shared_ptr<Timer> timer;
-    
-    void operator()(entt::registry& registry, entt::entity entity) const
-    {
-        timer->initialize(Timer::get_current());
-    }
-};
-
-struct WaitCheck{
-    std::shared_ptr<Timer> timer;
-    unsigned long miliseconds;
-    
-    CommandResult operator()(const entt::registry& registry, entt::entity entity) const
-    {
-        if (timer->check_trigger(Timer::get_current(), miliseconds)){
-            return CommandResult::DONE;
-        }
-        return CommandResult::INPROGRESS;
-    }
-};
-
-Command make_wait_command(unsigned long miliseconds){
-    std::shared_ptr<Timer> timer = std::make_shared<Timer>();
-
-    Command command;
-    command.start = WaitStart{timer};
-    command.check = WaitCheck{timer, miliseconds};
-    command.clean = Command::do_nothing;
-    return command;
-}
-
 void ProgramEdit::draw_commands(Program& program)
 {
     int remove_index = -1;
@@ -70,11 +9,19 @@ void ProgramEdit::draw_commands(Program& program)
         ImGui::PushID(static_cast<int>(i));
 
         bool is_current = (i == program.current_command);
-        bool is_running = (is_current && program.started);
+        bool is_running = (is_current && program.running);
 
         ImGui::TextUnformatted(is_current ? ">" : " ");
         ImGui::SameLine();
-        // ImGui::TextUnformatted(program.commands[i].label.c_str());
+        
+        std::unordered_map<std::type_index, std::unique_ptr<ICommandEdit>>::iterator found =
+            editables.find(std::type_index(typeid(*program.commands[i])));
+
+        if (found != editables.end())
+        {
+            found->second->draw(*program.commands[i]);
+        }
+
         ImGui::SameLine();
 
         ImGui::BeginDisabled(is_running);
@@ -109,7 +56,7 @@ void ProgramEdit::draw_add_command(Program& program, entt::entity entity)
 
     if (ImGui::Button("Add find path command"))
     {
-        program.commands.push_back(make_find_path_command(goal.x, goal.y));
+        program.commands.push_back(std::make_unique<GoToCommand>(goal.x, goal.y));
     }
 
     unsigned long& wait = waits[entity];
@@ -120,7 +67,7 @@ void ProgramEdit::draw_add_command(Program& program, entt::entity entity)
 
     if (ImGui::Button("Add wait command"))
     {
-        program.commands.push_back(make_wait_command(wait));
+        program.commands.push_back(std::make_unique<WaitCommand>(wait));
     }
 
 }
@@ -133,7 +80,9 @@ void ProgramEdit::draw(entt::registry& registry, entt::entity entity){
 
     ImGui::PushID(static_cast<int>(entt::to_integral(entity)));
 
-    if (ImGui::CollapsingHeader("Program", ImGuiTreeNodeFlags_DefaultOpen))
+    std::string text = "Program " + std::to_string(entt::to_integral(entity));
+
+    if (ImGui::CollapsingHeader(text.c_str(), ImGuiTreeNodeFlags_DefaultOpen))
     {
         draw_commands(program);
         draw_add_command(program, entity);

@@ -4,6 +4,8 @@
 #include "system/system.hpp"
 #include <entt/entt.hpp>
 
+struct StartProgram{};
+
 class ProgramSystem : public System{
 public:
     static constexpr std::size_t MAX_COMMANDS_PER_TICK = 10;
@@ -17,21 +19,26 @@ public:
             Program& program = registry.get<Program>(entity);
 
             if (program.commands.empty()){
-                program.started = false;
+                program.running = false;
                 continue;
-            } else if (!program.started){
-                program.commands[program.current_command].start(registry, entity);
-                program.started = true;
+            }
+            
+            if (!program.running && registry.all_of<StartProgram>(entity)){
+                registry.remove<StartProgram>(entity);
+                program.commands[program.current_command]->start(registry, entity);
+                program.running = true;
             }
 
             std::size_t commands_started = 0;
 
             while (commands_started < MAX_COMMANDS_PER_TICK &&
-                program.commands[program.current_command].check(registry, entity) == CommandResult::DONE
+                program.commands[program.current_command]->check(registry, entity) == CommandResult::DONE
             ){
-                program.commands[program.current_command].clean(registry, entity);
+                program.commands[program.current_command]->clean(registry, entity);
                 ++program;
-                program.commands[program.current_command].start(registry, entity);
+                if (program.running){
+                    program.commands[program.current_command]->start(registry, entity);
+                }
                 ++commands_started;
             }
         }
