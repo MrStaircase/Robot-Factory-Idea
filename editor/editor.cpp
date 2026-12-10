@@ -45,7 +45,7 @@ void ImguiDraw::draw(entt::registry& registry){
     ImGui::Begin("Editor");
 
     for (entt::entity e : registry.view<entt::entity>()){
-        for (std::unique_ptr<IEditable>& editable : _editables){
+        for (std::unique_ptr<IComponentEdit>& editable : _editables){
             editable->draw(registry, e);
         }
     }

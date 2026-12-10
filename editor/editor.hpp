@@ -10,6 +10,7 @@
 #include <entt/entt.hpp>
 
 #include "editable/ieditable.hpp"
+#include "editable/component_edit.hpp"
 #include <memory>
 
 class ImguiDraw: public IDraw{
@@ -17,7 +18,7 @@ private:
 
     SdlDraw& _sdl_draw;
 
-    std::vector<std::unique_ptr<IEditable>> _editables;
+    std::vector<std::unique_ptr<IComponentEdit>> _editables;
     void register_editables();
     
 public:

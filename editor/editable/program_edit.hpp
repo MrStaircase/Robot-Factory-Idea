@@ -10,6 +10,9 @@
 
 #include "core/wait_command.hpp"
 #include "core/goto_command.hpp"
+#include "edit_dispatcher.hpp"
+
+#include "component_edit.hpp"
 
 #include <map>
 #include <typeindex>
@@ -31,24 +34,66 @@ public:
     virtual void draw_typed(CommandType&) = 0;
 };
 
-class WaitCommandEdit: public CommandEdit<WaitCommand>{
+// class WaitCommandEdit: public CommandEdit<WaitCommand>{
+// public:
+//     void draw_typed(WaitCommand& command) override{
+//         std::string text = "Wait " + std::to_string(command.duration_ms) + " ms";
+//         ImGui::TextUnformatted(text.c_str());  
+//     }
+// };
+
+// class GoToCommandEdit: public CommandEdit<GoToCommand>{
+// public:
+//     void draw_typed(GoToCommand& command) override{
+//         const Vector2I& goal = command.goal;
+//         std::string text = "Go to (" + std::to_string(goal.x) + ", " + std::to_string(goal.y) + ")";
+//         ImGui::TextUnformatted(text.c_str());
+//     }
+// };
+
+
+class WaitCommandEdit: public ClassEdit<WaitCommand, Command>{
 public:
-    void draw_typed(WaitCommand& command) override{
+    void draw_typed(WaitCommand& command, EditContext&) override{
         std::string text = "Wait " + std::to_string(command.duration_ms) + " ms";
         ImGui::TextUnformatted(text.c_str());  
     }
 };
 
-class GoToCommandEdit: public CommandEdit<GoToCommand>{
+class GoToCommandEdit: public ClassEdit<GoToCommand, Command>{
 public:
-    void draw_typed(GoToCommand& command) override{
+    void draw_typed(GoToCommand& command, EditContext&) override{
         const Vector2I& goal = command.goal;
         std::string text = "Go to (" + std::to_string(goal.x) + ", " + std::to_string(goal.y) + ")";
         ImGui::TextUnformatted(text.c_str());
     }
 };
 
-class ProgramEdit: public IEditable{
+
+
+class ProgramEdit: public ComponentEdit<Program>{
+public:
+    ProgramEdit(): ComponentEdit<Program>("Program", false){
+        _commands.add<GoToCommand, GoToCommandEdit>();
+        _commands.add<WaitCommand, WaitCommandEdit>();
+    }
+
+protected:
+    void draw_typed(Program& program, EditContext& context) override{
+        entt::entity entity = context.entity;
+
+        for (std::size_t i = 0; i < program.commands.size(); ++i)
+        {
+            ImGui::PushID(static_cast<int>(i));
+            if (!_commands.draw(*program.commands[i], context))
+            {
+                ImGui::TextUnformatted("Unknown command");
+            }
+            ImGui::PopID();
+        }
+        draw_add_command(program, entity);
+    }
+
 private:
     struct Goal
     {
@@ -65,13 +110,10 @@ private:
     void draw_commands(Program& program);
     void draw_add_command(Program& program, entt::entity entity);
 
+    EditDispatcher<Command> _commands;
+
 public:
     std::unordered_map<std::type_index, std::unique_ptr<ICommandEdit>> editables;
-
-    ProgramEdit(){
-        register_edit<GoToCommand, GoToCommandEdit>();
-        register_edit<WaitCommand, WaitCommandEdit>();
-    }
 
     template<typename CommandT, typename CommandE>
     void register_edit(){
@@ -81,5 +123,4 @@ public:
         );
     }
 
-    void draw(entt::registry&, entt::entity) override;
 };
