@@ -63,9 +63,9 @@ target_include_directories(game_view PUBLIC ${VIEW_DIR})
 target_link_libraries(game_view PUBLIC game_model SDL3::SDL3)
 
 # app (main loop)
-add_library(game_app STATIC ${APP_SOURCES})
-target_include_directories(game_app PUBLIC ${APP_DIR})
-target_link_libraries(game_app PUBLIC game_model game_data game_view)
+add_library(game_app INTERFACE)
+target_include_directories(game_app INTERFACE ${APP_DIR})
+target_link_libraries(game_app INTERFACE game_model game_data game_view)
 
 # editor
 add_library(game_editor STATIC ${EDITOR_SOURCES})

@@ -11,6 +11,8 @@ private:
 public:
     static constexpr unsigned long unsigned_long_max = 0UL - 1UL;
 
+    using type = unsigned long;
+
     static unsigned long get_current() {
         std::timespec ts{};
         std::timespec_get(&ts, TIME_UTC);
