@@ -10,7 +10,7 @@ struct FindPathStart
     }
 };
 
-inline CommandResult find_path_check(const entt::registry& registry, entt::entity entity)
+CommandResult find_path_check(const entt::registry& registry, entt::entity entity)
 {
     if (!registry.any_of<FindPath, FollowPath>(entity))
     {
@@ -19,14 +19,12 @@ inline CommandResult find_path_check(const entt::registry& registry, entt::entit
     return CommandResult::INPROGRESS;
 }
 
-inline void do_nothing(entt::registry& registry, entt::entity entity){}
-
-inline Command make_find_path_command(int x, int y)
+Command make_find_path_command(int x, int y)
 {
     Command command;
     command.start = FindPathStart{Vector2I{x, y}};
     command.check = find_path_check;
-    command.clean = do_nothing;
+    command.clean = Command::do_nothing;
     return command;
 }
 
@@ -53,13 +51,13 @@ struct WaitCheck{
     }
 };
 
-inline Command make_wait_command(unsigned long miliseconds){
+Command make_wait_command(unsigned long miliseconds){
     std::shared_ptr<Timer> timer = std::make_shared<Timer>();
 
     Command command;
     command.start = WaitStart{timer};
     command.check = WaitCheck{timer, miliseconds};
-    command.clean = do_nothing;
+    command.clean = Command::do_nothing;
     return command;
 }
 
