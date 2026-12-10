@@ -2,7 +2,7 @@
 
 #include <entt/entt.hpp>
 #include "imgui.h"
-#include "ieditable.hpp"
+#include "class_edit.hpp"
 
 class IComponentEdit{
 public:
@@ -33,7 +33,7 @@ public:
                 return;
             }
         }
-        
+
         ImGui::PopID();
     }
 

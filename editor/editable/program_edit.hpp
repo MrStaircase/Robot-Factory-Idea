@@ -2,16 +2,13 @@
 
 #include "imgui.h"
 
-#include "ieditable.hpp"
-#include "core/find_path.hpp"
-#include "core/follow_path.hpp"
+#include "class_edit.hpp"
 #include "core/program.hpp"
-#include "core/timer.hpp"
 
 #include "core/wait_command.hpp"
 #include "core/goto_command.hpp"
-#include "edit_dispatcher.hpp"
 
+#include "edit_dispatcher.hpp"
 #include "component_edit.hpp"
 
 #include <map>
@@ -34,24 +31,6 @@ public:
     virtual void draw_typed(CommandType&) = 0;
 };
 
-// class WaitCommandEdit: public CommandEdit<WaitCommand>{
-// public:
-//     void draw_typed(WaitCommand& command) override{
-//         std::string text = "Wait " + std::to_string(command.duration_ms) + " ms";
-//         ImGui::TextUnformatted(text.c_str());  
-//     }
-// };
-
-// class GoToCommandEdit: public CommandEdit<GoToCommand>{
-// public:
-//     void draw_typed(GoToCommand& command) override{
-//         const Vector2I& goal = command.goal;
-//         std::string text = "Go to (" + std::to_string(goal.x) + ", " + std::to_string(goal.y) + ")";
-//         ImGui::TextUnformatted(text.c_str());
-//     }
-// };
-
-
 class WaitCommandEdit: public ClassEdit<WaitCommand, Command>{
 public:
     void draw_typed(WaitCommand& command, EditContext&) override{
@@ -69,8 +48,6 @@ public:
     }
 };
 
-
-
 class ProgramEdit: public ComponentEdit<Program>{
 public:
     ProgramEdit(): ComponentEdit<Program>("Program", false){
@@ -84,11 +61,28 @@ protected:
 
         for (std::size_t i = 0; i < program.commands.size(); ++i)
         {
+
+
+            ImGui::TextUnformatted(i == program.current_command ? ">" : " ");
+            
+            ImGui::SameLine();
+
             ImGui::PushID(static_cast<int>(i));
             if (!_commands.draw(*program.commands[i], context))
             {
                 ImGui::TextUnformatted("Unknown command");
             }
+            
+            ImGui::SameLine();
+
+            ImGui::BeginDisabled(i == program.current_command);
+
+            if (ImGui::SmallButton("Remove")){
+                program.remove_command(i);
+            }
+
+            ImGui::EndDisabled();
+
             ImGui::PopID();
         }
         draw_add_command(program, entity);
@@ -111,16 +105,4 @@ private:
     void draw_add_command(Program& program, entt::entity entity);
 
     EditDispatcher<Command> _commands;
-
-public:
-    std::unordered_map<std::type_index, std::unique_ptr<ICommandEdit>> editables;
-
-    template<typename CommandT, typename CommandE>
-    void register_edit(){
-        editables.insert_or_assign(
-            std::type_index(typeid(CommandT)),
-            std::make_unique<CommandE>()
-        );
-    }
-
 };

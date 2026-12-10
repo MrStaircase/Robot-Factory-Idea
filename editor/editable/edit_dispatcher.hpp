@@ -1,23 +1,23 @@
 #pragma once
 
-#include "ieditable.hpp"
+#include "class_edit.hpp"
 #include <map>
 #include <typeindex>
 #include <memory>
 
 namespace{
 
-template <typename T>
-std::type_index type_of()
-{
-    return std::type_index(typeid(T));
-}
+    template <typename T>
+    std::type_index type_of()
+    {
+        return std::type_index(typeid(T));
+    }
 
-template <typename T>
-std::type_index type_of(const T& value)
-{
-    return std::type_index(typeid(value));
-}
+    template <typename T>
+    std::type_index type_of(const T& value)
+    {
+        return std::type_index(typeid(value));
+    }
 
 }
 

@@ -9,7 +9,7 @@
 #include "sdl_draw.hpp"
 #include <entt/entt.hpp>
 
-#include "editable/ieditable.hpp"
+#include "editable/class_edit.hpp"
 #include "editable/component_edit.hpp"
 #include <memory>
 

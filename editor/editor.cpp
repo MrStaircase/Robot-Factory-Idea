@@ -1,6 +1,5 @@
 #include "editor.hpp"
 
-#include "editable/find_path_edit.hpp"
 #include "editable/program_edit.hpp"
 
 void ImguiDraw::register_editables(){
