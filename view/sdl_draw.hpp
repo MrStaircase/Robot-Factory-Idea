@@ -5,6 +5,7 @@
 #include <entt/entt.hpp>
 #include "sdl_draw_manager.hpp"
 
+
 class SdlDraw: public IDraw{
 private:
     SdlDrawManager _manager;

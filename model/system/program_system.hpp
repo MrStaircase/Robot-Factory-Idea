@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/program.hpp"
+#include "entt/entity/fwd.hpp"
 #include "system/system.hpp"
 #include <entt/entt.hpp>
 
@@ -9,8 +10,6 @@ struct StartProgram{};
 class ProgramSystem : public System{
 public:
     static constexpr std::size_t MAX_COMMANDS_PER_TICK = 10;
-
-    void init(entt::registry& registry) override { }
 
     void iterate(entt::registry& registry) override {
         auto view = registry.view<Program>();

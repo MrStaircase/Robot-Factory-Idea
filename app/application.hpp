@@ -73,15 +73,17 @@ public:
 
         while (state == SimulationState::CONTINUE){
             Timer::type current = Timer::get_current();
-            while (_frame_rate.check_trigger(current, FRAME_TIME)
+            while (
+                _frame_rate.check_trigger(current, FRAME_TIME)
                 && state == SimulationState::CONTINUE
             ){
                 state = frame();
             }
     
-            while (_update_rate.check_trigger(current, UPDATE_TIME)
+            while (
+                _update_rate.check_trigger(current, UPDATE_TIME)
                 && state == SimulationState::CONTINUE
-                ){
+            ){
                 state = iterate();
             }
         }

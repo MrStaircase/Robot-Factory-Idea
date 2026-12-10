@@ -1,5 +1,7 @@
 #include "sdl_draw.hpp"
 
+import class_draw;
+
 SdlDraw::SdlDraw(){
     if (!SDL_Init(SDL_INIT_VIDEO)){
         SDL_Log("SDL_Init failed: %s", SDL_GetError());

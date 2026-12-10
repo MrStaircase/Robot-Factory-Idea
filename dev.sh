@@ -16,7 +16,7 @@ BUILD_DIR="build"
 configure() {
     echo "Configuring project..."
 
-    cmake -S . -B "$BUILD_DIR"
+    cmake -S . -B "$BUILD_DIR" -G Ninja
 }
 
 build() {
