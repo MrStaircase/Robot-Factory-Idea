@@ -69,7 +69,6 @@ void ProgramEdit::draw_add_command(Program& program, entt::entity entity)
     {
         program.commands.push_back(std::make_unique<WaitCommand>(wait));
     }
-
 }
 
 void ProgramEdit::draw(entt::registry& registry, entt::entity entity){
@@ -82,7 +81,7 @@ void ProgramEdit::draw(entt::registry& registry, entt::entity entity){
 
     std::string text = "Program " + std::to_string(entt::to_integral(entity));
 
-    if (ImGui::CollapsingHeader(text.c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+    if (ImGui::CollapsingHeader(text.c_str()))
     {
         draw_commands(program);
         draw_add_command(program, entity);

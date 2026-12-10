@@ -11,7 +11,7 @@ void PathfinderSystem::init(entt::registry& registry){
 }
 
 void PathfinderSystem::iterate(entt::registry& registry){
-    for(const entt::entity& entity : registry.view<Transform, FindPath>()){
+    for(entt::entity entity : registry.view<Transform, FindPath>()){
         const Transform& t = registry.get<Transform>(entity);
         FindPath& f = registry.get<FindPath>(entity);
         FollowPath path{find_path(t, f)};

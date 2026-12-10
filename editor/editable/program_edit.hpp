@@ -34,7 +34,7 @@ public:
 class WaitCommandEdit: public CommandEdit<WaitCommand>{
 public:
     void draw_typed(WaitCommand& command) override{
-        std::string text = "Wait " + std::to_string(command.duration_ms) + " s";
+        std::string text = "Wait " + std::to_string(command.duration_ms) + " ms";
         ImGui::TextUnformatted(text.c_str());  
     }
 };
