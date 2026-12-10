@@ -16,7 +16,10 @@ public:
         for (entt::entity entity : view){
             Program& program = registry.get<Program>(entity);
 
-            if (!program.started){
+            if (program.commands.empty()){
+                program.started = false;
+                continue;
+            } else if (!program.started){
                 program.commands[program.current_command].start(registry, entity);
                 program.started = true;
             }

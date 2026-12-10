@@ -13,7 +13,7 @@ void FindPathEdit::draw(entt::registry& registry, entt::entity entity){
 
     ImGui::PushID(static_cast<int>(entt::to_integral(entity)));
     
-    Goal& goal = targets[entity];
+    Goal& goal = goals[entity];
     
     ImGui::Text("entity: %d", entity);
 
@@ -23,7 +23,7 @@ void FindPathEdit::draw(entt::registry& registry, entt::entity entity){
     if (ImGui::Button("Find path"))
     {
         registry.emplace<FindPath>(entity, Vector2I{goal.x, goal.y});
-        targets.erase(entity);
+        goals.erase(entity);
     }
 
     ImGui::PopID();

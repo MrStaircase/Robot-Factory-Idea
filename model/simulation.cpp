@@ -2,10 +2,12 @@
 
 #include "system/pathfinder_system.hpp"
 #include "system/movement_system.hpp"
+#include "system/program_system.hpp"
 
 Simulation::Simulation(){
     _systems.push_back(std::make_unique<PathfinderSystem>());
     _systems.push_back(std::make_unique<MovementSystem>());
+    _systems.push_back(std::make_unique<ProgramSystem>());
 }
 
 SimulationState Simulation::init() {

@@ -17,7 +17,7 @@ private:
         int y = 0;
     };
 
-    std::unordered_map<entt::entity, Goal> targets;
+    std::unordered_map<entt::entity, Goal> goals;
     int max_x = 7;
     int max_y = 5;
 public:

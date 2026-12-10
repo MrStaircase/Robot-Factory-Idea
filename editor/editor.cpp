@@ -1,9 +1,11 @@
 #include "editor.hpp"
 
 #include "editable/find_path_edit.hpp"
+#include "editable/program_edit.hpp"
 
 void ImguiDraw::register_editables(){
-    _editables.push_back(std::make_unique<FindPathEdit>());
+    // _editables.push_back(std::make_unique<FindPathEdit>());
+    _editables.push_back(std::make_unique<ProgramEdit>());
 }
 
 ImguiDraw::ImguiDraw(SdlDraw& sdl_draw): _sdl_draw(sdl_draw){
@@ -33,9 +35,6 @@ ImguiDraw::~ImguiDraw(){
 
     ImGui::DestroyContext();
 }
-
-int x = 0;
-int y = 0;
 
 void ImguiDraw::draw(entt::registry& registry){
     _sdl_draw.render_scene(registry);
